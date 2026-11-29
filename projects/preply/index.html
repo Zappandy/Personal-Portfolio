@@ -12,34 +12,6 @@
       min-height: calc(100vh - 56px);
       padding: 5rem 0 4rem;
     }
-    .project-detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      margin: 2rem 0 2.5rem;
-    }
-    .project-detail-img {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-bg-light);
-      backdrop-filter: var(--glass-blur-light);
-      -webkit-backdrop-filter: var(--glass-blur-light);
-      border: 1px solid var(--glass-border-light);
-      border-radius: var(--radius);
-      box-shadow: var(--glass-shadow);
-    }
-    .project-detail-img img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-    .project-detail-img .img-placeholder {
-      aspect-ratio: 4/3;
-      border: none;
-      border-radius: var(--radius);
-    }
     .project-body {
       position: relative;
       overflow: hidden;
@@ -83,9 +55,6 @@
       padding-top: 0.5rem;
       border-top: 1px solid rgba(255,255,255,0.5);
     }
-    @media (max-width: 700px) {
-      .project-detail-grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
@@ -111,12 +80,6 @@
       <p class="section-label"><a href="../../index.html#work" style="color:inherit; text-decoration:none;">Projects</a> / AI Teaching Assistant</p>
       <h1 class="section-title">AI Teaching Assistant</h1>
       <p style="color:var(--muted); font-size:0.92rem; margin-top:0.25rem;">Preply × Agora Hackathon &nbsp;·&nbsp; March 2026</p>
-
-      <div class="project-detail-grid">
-        <div class="project-detail-img">
-          <img src="../../assets/projects/preply.png" alt="AfterClass AI teaching assistant screenshot" />
-        </div>
-      </div>
 
       <div class="project-body">
         <div class="detail-section">
