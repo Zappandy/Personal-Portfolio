@@ -28,6 +28,13 @@
       border-radius: var(--radius);
       box-shadow: var(--glass-shadow);
     }
+    .project-detail-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
     .project-detail-img .img-placeholder {
       aspect-ratio: 4/3;
       border: none;
@@ -105,19 +112,9 @@
       <h1 class="section-title">AI Teaching Assistant</h1>
       <p style="color:var(--muted); font-size:0.92rem; margin-top:0.25rem;">Preply × Agora Hackathon &nbsp;·&nbsp; March 2026</p>
 
-      <!-- Images: replace each img-placeholder div with <img src="../../assets/projects/preply-*.png" alt="..."> when ready -->
       <div class="project-detail-grid">
         <div class="project-detail-img">
-          <div class="img-placeholder">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-            <p>Agent routing flow or system architecture diagram</p>
-          </div>
-        </div>
-        <div class="project-detail-img">
-          <div class="img-placeholder">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-            <p>Teaching assistant UI screenshot or API response demo</p>
-          </div>
+          <img src="../../assets/projects/preply.png" alt="AfterClass AI teaching assistant screenshot" />
         </div>
       </div>
 
