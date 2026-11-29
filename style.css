@@ -796,6 +796,8 @@ span.pub-title { cursor: default; }
 
 .project-img {
   width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
@@ -809,7 +811,7 @@ span.pub-title { cursor: default; }
 .project-img img {
   display: block;
   width: 100%;
-  aspect-ratio: 16/9;
+  height: 100%;
   object-fit: cover;
   border-radius: var(--radius) var(--radius) 0 0;
 }
