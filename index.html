@@ -153,6 +153,26 @@
             </div>
           </div>
 
+          <!-- Graph transformer — BSC -->
+          <div class="project-card">
+            <div class="project-img">
+              <img src="assets/projects/era5_comparison.png" alt="ERA5 wind field comparison: original vs graph transformer interpolator" />
+            </div>
+            <div class="project-header">
+              <span class="project-name">Graph Transformer for Weather Interpolation</span>
+              <span class="project-badge badge-bsc">BSC</span>
+            </div>
+            <p class="project-desc">
+              Designed and trained a graph-based transformer on ERA5 data to interpolate between atmospheric states. Given only start and end snapshots, the model reconstructs the full trajectory — trained across 32 GPUs and 8 nodes over 9 days.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">Feb 2024 – May 2026</span>
+              <div class="project-actions">
+                <a href="/projects/graph-transformer/" class="project-link" target="_blank" rel="noopener">Details →</a>
+              </div>
+            </div>
+          </div>
+
           <!-- Climate data pipeline — BSC -->
           <div class="project-card">
             <div class="project-metric-hero">
@@ -165,26 +185,6 @@
             </div>
             <p class="project-desc">
               Built the data pipeline feeding an ML climate emulator for Destination Earth — ingesting and transforming terabytes of climate simulation data with Dask, Zarr, and OpenMPI on MareNostrum 5.
-            </p>
-            <div class="project-footer">
-              <span class="project-event">Feb 2024 – May 2026</span>
-              <div class="project-actions">
-                <a href="https://www.bsc.es/research-and-development/projects/de393-development-and-implementation-climate-emulator-destination" class="project-link" target="_blank" rel="noopener">Project →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Graph transformer — BSC -->
-          <div class="project-card">
-            <div class="project-img">
-              <img src="assets/projects/storm_daniel.png" alt="Storm Daniel track: ERA5 vs graph transformer interpolator" />
-            </div>
-            <div class="project-header">
-              <span class="project-name">Graph Transformer for Weather Interpolation</span>
-              <span class="project-badge badge-bsc">BSC</span>
-            </div>
-            <p class="project-desc">
-              Designed and trained a graph-based transformer from scratch on ERA5 data, scaling to 32 GPUs across 8 nodes on MareNostrum 5. The image shows the model tracking Storm Daniel against ERA5 ground truth.
             </p>
             <div class="project-footer">
               <span class="project-event">Feb 2024 – May 2026</span>
@@ -235,26 +235,6 @@
               <div class="project-actions">
                 <a href="https://www.canva.com/design/DAHElYwQALg/jC0cVrVgVzBq7rlpULb9Cg/view" class="project-link" target="_blank" rel="noopener">Slides →</a>
                 <a href="https://github.com/summerdevlin46/preply_agora_hackathon" class="project-link" target="_blank" rel="noopener">GitHub →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Small Inventory Agent -->
-          <div class="project-card">
-            <div class="project-img">
-              <img src="assets/projects/inventory-agent.png" alt="Small Inventory Agent demo" />
-            </div>
-            <div class="project-header">
-              <span class="project-name">Small Inventory Agent</span>
-              <span class="project-badge">Hackathon</span>
-            </div>
-            <p class="project-desc">
-              Built the ReAct agent for a Telugu-language inventory system. Fine-tuned small models for OCR and speech, and added an NLU model to transcribe stock items.
-            </p>
-            <div class="project-footer">
-              <span class="project-event">HuggingFace Hackathon · Jun 2026</span>
-              <div class="project-actions">
-                <a href="https://github.com/Zappandy/Small_Inventory_Agent" class="project-link" target="_blank" rel="noopener">GitHub →</a>
               </div>
             </div>
           </div>
@@ -342,8 +322,8 @@
         </div>
 
         <div class="sub-section">
-          <p class="section-label">Open Source</p>
-          <h2 class="section-title">Contributions</h2>
+          <p class="section-label">Open Source &amp; Side Projects</p>
+          <h2 class="section-title">Other Projects</h2>
           <div class="pub-list">
 
             <div class="pub-card">
@@ -366,6 +346,18 @@
                 </a>
                 <p class="pub-summary">
                   Contributed to Anemoi, ECMWF's open-source framework for training ML weather models and the stack behind Destination Earth. Contributions span both the BSC fellowship and current work at Technosylva.
+                </p>
+              </div>
+            </div>
+
+            <div class="pub-card">
+              <span class="pub-venue venue-oss">HF</span>
+              <div class="pub-content">
+                <a class="pub-title" href="https://github.com/Zappandy/Small_Inventory_Agent" target="_blank" rel="noopener">
+                  Small Inventory Agent
+                </a>
+                <p class="pub-summary">
+                  ReAct agent for a Telugu-language inventory system. Fine-tuned small models for OCR and speech, and integrated LLaMA for natural-language stock queries. HuggingFace Hackathon · Jun 2026.
                 </p>
               </div>
             </div>

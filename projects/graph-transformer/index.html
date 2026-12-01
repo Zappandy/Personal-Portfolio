@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Graph Transformer for Weather Interpolation — Andres Gonzalez, Barcelona Supercomputing Center."/>
+  <title>Graph Transformer for Weather Interpolation · Andres Gonzalez</title>
+  <link rel="stylesheet" href="../../style.css"/>
+  <style>
+    .project-page { max-width: var(--max-w); margin: 0 auto; padding: 4rem 2rem 6rem; }
+    .project-page-header { margin-bottom: 3rem; }
+    .project-page-eyebrow {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 0.6rem;
+    }
+    .project-page-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800;
+      letter-spacing: -0.03em; color: var(--text); margin-bottom: 1rem; line-height: 1.15;
+    }
+    .project-page-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem;
+    }
+    .project-page-body { font-size: 1rem; line-height: 1.8; color: var(--text); }
+    .project-page-body p { margin-bottom: 1.25rem; }
+    .project-section { margin-top: 3rem; }
+    .project-section-label {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 0.5rem;
+    }
+    .project-section-title {
+      font-size: 1.3rem; font-weight: 700; letter-spacing: -0.025em;
+      color: var(--text); margin-bottom: 1.25rem;
+    }
+    .figure {
+      margin: 2rem 0;
+      background: var(--glass-bg-light);
+      backdrop-filter: var(--glass-blur-light);
+      -webkit-backdrop-filter: var(--glass-blur-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+    }
+    .figure img { display: block; width: 100%; height: auto; }
+    .figure figcaption {
+      padding: 0.85rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .figure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+      margin: 2rem 0;
+    }
+    @media (max-width: 640px) {
+      .figure-grid { grid-template-columns: 1fr; }
+      .project-page { padding: 2.5rem 1.25rem 4rem; }
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.85rem; color: var(--muted); text-decoration: none;
+      margin-bottom: 2rem; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="../../index.html" class="nav-brand">Andres Gonzalez</a>
+    <ul class="nav-links">
+      <li class="hide-mobile"><a href="../../index.html#projects">Work</a></li>
+      <li class="hide-mobile"><a href="../../index.html#research">Research</a></li>
+      <li class="hide-mobile"><a href="../../cv/index.html">CV</a></li>
+      <li class="hide-mobile"><a href="../../writing/index.html">Writing</a></li>
+      <li>
+        <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.651 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="project-page">
+
+      <a href="../../index.html#projects" class="back-link">← Back to work</a>
+
+      <div class="project-page-header">
+        <p class="project-page-eyebrow">Barcelona Supercomputing Center · Feb 2024 – May 2026</p>
+        <h1 class="project-page-title">Graph Transformer for Weather Interpolation</h1>
+        <div class="project-page-meta">
+          <span class="exp-chip">PyTorch</span>
+          <span class="exp-chip">FSDP</span>
+          <span class="exp-chip">Graph Neural Networks</span>
+          <span class="exp-chip">ERA5</span>
+          <span class="exp-chip">Slurm</span>
+          <span class="exp-chip">MareNostrum 5</span>
+          <span class="exp-chip">Nsight</span>
+        </div>
+      </div>
+
+      <div class="project-page-body">
+        <p>
+          Atmospheric reanalysis data like ERA5 provides high-quality snapshots of the global atmosphere at discrete timesteps. Interpolating between those snapshots — reconstructing what happened in between — is non-trivial: the atmosphere is non-linear, and naive interpolation breaks down for phenomena like storms and fronts that move and evolve rapidly.
+        </p>
+        <p>
+          I designed and trained a graph-based transformer from scratch to solve this. The model takes only two anchor states — a start and an end atmospheric snapshot — and learns to reconstruct the full trajectory between them. The key constraint is that the model has no access to any intermediate ground truth during inference; it has to infer the dynamics from the boundary conditions alone.
+        </p>
+      </div>
+
+      <figure class="figure">
+        <img src="../../assets/projects/storm_daniel.png" alt="Storm Daniel track: ERA5 ground truth vs interpolator reconstruction" />
+        <figcaption>
+          Storm Daniel (September 2023). Given only the storm's position at two anchor times, the model reconstructs the full track. ERA5 ground truth (teal) vs. the interpolator (orange). The close match shows the model has learned realistic atmospheric dynamics — including the cyclogenesis and tropical transition.
+        </figcaption>
+      </figure>
+
+      <div class="project-section">
+        <p class="project-section-label">The arc shape</p>
+        <p class="project-section-title">Why the RMSE curves look the way they do</p>
+        <div class="project-page-body">
+          <p>
+            The RMSE curves below have a characteristic arc shape: error is low at the start and end, and peaks somewhere in the middle lead times. This is not a failure — it is the expected behavior of an interpolator. The model is constrained at both endpoints, so the endpoints are easy. The middle is the hardest, because that is where the model has the least information and must infer the most. The shape of the curve is itself evidence that the model is working correctly as an interpolator.
+          </p>
+          <p>
+            Compared against AIFS — ECMWF's production ML weather model — the interpolator performs competitively across both single-level and pressure-level variables.
+          </p>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="figure">
+            <img src="../../assets/projects/interpolator_vs_aifs.png" alt="RMSE vs lead time, single-level variables: interpolator vs AIFS" />
+            <figcaption>RMSE vs. lead time for single-level variables (2m temperature, 10m wind, mean sea level pressure). The dashed blue line is the interpolator; orange is AIFS.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../../assets/projects/aifs_interpolator_2.png" alt="RMSE vs lead time, pressure-level variables: interpolator vs AIFS" />
+            <figcaption>RMSE vs. lead time across pressure levels (temperature, specific humidity, wind components). The arc shape is consistent across variables and levels.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="project-section">
+        <p class="project-section-label">Scale</p>
+        <p class="project-section-title">Training on MareNostrum 5</p>
+        <div class="project-page-body">
+          <p>
+            The model trained for 9 days across 32 GPUs and 8 nodes on MareNostrum 5, a EuroHPC pre-exascale system. Getting there required building the data pipeline first — terabytes of ERA5 data that had to move fast enough to keep the GPUs busy. That pipeline went from 3 hours to 10 minutes (covered separately in the data pipeline card). The training setup used FSDP for model parallelism, profiled with Nsight to identify inter-node communication bottlenecks.
+          </p>
+        </div>
+
+        <figure class="figure">
+          <img src="../../assets/projects/era5_comparison.png" alt="Early ERA5 output: original vs interpolator wind field comparison" />
+          <figcaption>An early version of the model: 10m wind speed over the full globe. Original ERA5 (left) vs. the interpolator's output (right). The global structure is reproduced, with some smoothing in areas with complex local dynamics — expected from an early checkpoint.</figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2026 Andres Gonzalez</p>
+        <div class="footer-links">
+          <a href="https://github.com/Zappandy" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/andres-gonzalez-gongora-4b428613b/">LinkedIn</a>
+          <a href="mailto:nanoandres24@hotmail.com">Email</a>
+          <a href="../../cv/index.html">CV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
