@@ -354,18 +354,21 @@ def main() -> None:
         print(f"{section}: {len(posts)} post(s) → refreshed {section}/index.html")
     refresh_writing_hub(counts)
 
-    # Process project notes
-    projects_dir = CONTENT / "projects"
-    if projects_dir.exists():
-        for project_dir in sorted(projects_dir.iterdir()):
-            if not project_dir.is_dir():
-                continue
-            notes_path = project_dir / "notes.md"
-            if notes_path.exists():
-                notes_text = notes_path.read_text(encoding="utf-8")
-                sections = process_project_notes(project_dir.name, notes_text)
-                inject_project_notes(project_dir.name, sections)
-                total += 1
+    # Project notes injection — retired. Project detail pages (projects/<name>/index.html)
+    # are now hand-maintained HTML. The pipeline below and process_project_notes /
+    # inject_project_notes above are kept for reference in case we revisit this approach.
+    #
+    # projects_dir = CONTENT / "projects"
+    # if projects_dir.exists():
+    #     for project_dir in sorted(projects_dir.iterdir()):
+    #         if not project_dir.is_dir():
+    #             continue
+    #         notes_path = project_dir / "notes.md"
+    #         if notes_path.exists():
+    #             notes_text = notes_path.read_text(encoding="utf-8")
+    #             sections = process_project_notes(project_dir.name, notes_text)
+    #             inject_project_notes(project_dir.name, sections)
+    #             total += 1
 
     print(f"Done. {total} page(s) built.")
 
