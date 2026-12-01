@@ -1,54 +1,221 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1080" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11">
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6e6e73"/>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#94a3b8"/>
     </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="720" height="320" fill="#f7f9ff" rx="14"/>
+  <rect width="760" height="1080" fill="#f8fafc" rx="12"/>
 
-  <!-- Step A subgraph -->
-  <rect x="16" y="16" width="300" height="230" rx="10" fill="rgba(41,151,255,0.06)" stroke="rgba(41,151,255,0.25)" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="166" y="38" text-anchor="middle" font-size="10" font-weight="600" fill="#2997ff" letter-spacing="0.08em" text-transform="uppercase">STEP A — choose one route</text>
+  <!-- Helper: node styles via color fills matching classDef -->
+  <!-- setup: #DCEAEE / #2563EB -->
+  <!-- build_request: #ECFCE7 / #16A34A -->
+  <!-- clean_prev_req: #FEE2E2 / #DC2626 -->
+  <!-- create_zarr: #FEF3C7 / #D97706 -->
+  <!-- download: #C0F0FE / #0284C7 -->
+  <!-- sync_req: #F3E8FF / #9333EA -->
+  <!-- gen_ds: #FFE4E6 / #E11D48 -->
+  <!-- anemoi: #CCFBF1 / #0D9488 -->
 
-  <!-- Classic box -->
-  <rect x="36" y="52" width="260" height="52" rx="8" fill="white" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
-  <text x="166" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">Classic</text>
-  <text x="166" y="92" text-anchor="middle" font-size="11" fill="#6e6e73">Staged Zarr on HPC</text>
+  <!-- ── ROW 1: LOCAL SETUP (stadium) ── -->
+  <rect x="280" y="20" width="200" height="34" rx="17" fill="#DCEAEE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="380" y="42" text-anchor="middle" font-weight="600" fill="#1E3A8A">LOCAL SETUP</text>
 
-  <!-- Direct FDB box -->
-  <rect x="36" y="120" width="260" height="52" rx="8" fill="white" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
-  <text x="166" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">Direct FDB</text>
-  <text x="166" y="160" text-anchor="middle" font-size="11" fill="#6e6e73">No intermediate Zarr</text>
+  <line x1="380" y1="54" x2="380" y2="72" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- On-the-bridge box -->
-  <rect x="36" y="188" width="260" height="52" rx="8" fill="white" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
-  <text x="166" y="210" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">On-the-bridge</text>
-  <text x="166" y="228" text-anchor="middle" font-size="11" fill="#6e6e73">EUMETSAT edge VM → HPC</text>
+  <!-- ── ROW 2: SYNCHRONIZE ── -->
+  <rect x="280" y="74" width="200" height="34" rx="17" fill="#DCEAEE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="380" y="96" text-anchor="middle" font-weight="600" fill="#1E3A8A">SYNCHRONIZE</text>
 
-  <!-- Step B subgraph -->
-  <rect x="348" y="16" width="356" height="230" rx="10" fill="rgba(99,102,241,0.05)" stroke="rgba(99,102,241,0.2)" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="526" y="38" text-anchor="middle" font-size="10" font-weight="600" fill="#4f46e5" letter-spacing="0.08em">STEP B — always required</text>
+  <line x1="380" y1="108" x2="380" y2="126" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- External forcings box -->
-  <rect x="368" y="52" width="316" height="52" rx="8" fill="white" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
-  <text x="526" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">External forcings</text>
-  <text x="526" y="92" text-anchor="middle" font-size="11" fill="#6e6e73">GHG, ozone — built and joined</text>
+  <!-- ── ROW 3: REMOTE SETUP ── -->
+  <rect x="280" y="128" width="200" height="34" rx="17" fill="#DCEAEE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="380" y="150" text-anchor="middle" font-weight="600" fill="#1E3A8A">REMOTE SETUP</text>
 
-  <!-- Join box -->
-  <rect x="408" y="170" width="236" height="52" rx="8" fill="rgba(0,113,227,0.08)" stroke="rgba(0,113,227,0.3)" stroke-width="1.5"/>
-  <text x="526" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#0071e3">Join</text>
-  <text x="526" y="210" text-anchor="middle" font-size="11" fill="#0071e3">anemoi-datasets config</text>
+  <!-- fan-out to 3 build requests -->
+  <line x1="300" y1="162" x2="120" y2="196" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="162" x2="380" y2="196" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="460" y1="162" x2="640" y2="196" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Arrows from Step A routes → Join -->
-  <line x1="296" y1="78" x2="390" y2="183" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="296" y1="146" x2="410" y2="183" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="296" y1="214" x2="430" y2="196" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- ── ROW 4: BUILD REQUESTS (×3) ── -->
+  <rect x="20" y="198" width="200" height="32" rx="5" fill="#ECFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="120" y="219" text-anchor="middle" font-weight="600" fill="#14532D">BUILD REQUESTS</text>
 
-  <!-- Arrow from External forcings → Join -->
-  <line x1="526" y1="104" x2="526" y2="168" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="280" y="198" width="200" height="32" rx="5" fill="#ECFCE7" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="380" y="219" text-anchor="middle" fill="#14532D">···</text>
 
-  <!-- Footer label -->
-  <text x="360" y="305" text-anchor="middle" font-size="10" fill="#6e6e73">DE393 · Barcelona Supercomputing Center · Destination Earth</text>
+  <rect x="540" y="198" width="200" height="32" rx="5" fill="#ECFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="640" y="219" text-anchor="middle" font-weight="600" fill="#14532D">BUILD REQUESTS</text>
+
+  <!-- Build Requests → Create Zarr + Clean Prev Req -->
+  <line x1="120" y1="230" x2="120" y2="268" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="640" y1="230" x2="640" y2="268" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="120" y1="242" x2="358" y2="268" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+  <line x1="640" y1="242" x2="402" y2="268" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 5: CREATE ZARR (×2) + CLEAN PREVIOUS REQUESTS ── -->
+  <rect x="20" y="270" width="200" height="32" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="120" y="291" text-anchor="middle" font-weight="600" fill="#78350F">CREATE ZARR</text>
+
+  <rect x="280" y="270" width="200" height="32" rx="17" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="380" y="285" text-anchor="middle" font-weight="600" fill="#7F1D1D">CLEAN PREVIOUS</text>
+  <text x="380" y="298" text-anchor="middle" font-weight="600" fill="#7F1D1D">REQUESTS</text>
+
+  <rect x="540" y="270" width="200" height="32" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="640" y="291" text-anchor="middle" font-weight="600" fill="#78350F">CREATE ZARR</text>
+
+  <!-- Clean → Sync Requests (fan-out) -->
+  <line x1="300" y1="302" x2="120" y2="338" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="302" x2="380" y2="338" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="460" y1="302" x2="640" y2="338" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 6: SYNC REQUESTS (×3) ── -->
+  <rect x="20" y="340" width="200" height="32" rx="5" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="120" y="361" text-anchor="middle" font-weight="600" fill="#581C87">SYNC REQUESTS</text>
+
+  <rect x="280" y="340" width="200" height="32" rx="5" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="380" y="361" text-anchor="middle" fill="#581C87">···</text>
+
+  <rect x="540" y="340" width="200" height="32" rx="5" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="640" y="361" text-anchor="middle" font-weight="600" fill="#581C87">SYNC REQUESTS</text>
+
+  <!-- Sync → Download (fan-out each) -->
+  <line x1="120" y1="372" x2="120" y2="408" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="640" y1="372" x2="640" y2="408" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 7: DOWNLOAD DATA (×3 per sync) represented as groups ── -->
+  <rect x="20" y="410" width="92" height="32" rx="5" fill="#C0F0FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="66" y="431" text-anchor="middle" font-weight="600" fill="#0C4A6E" font-size="10">DOWNLOAD</text>
+
+  <rect x="118" y="410" width="30" height="32" rx="5" fill="#C0F0FE" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="133" y="431" text-anchor="middle" fill="#0C4A6E">·</text>
+
+  <rect x="154" y="410" width="92" height="32" rx="5" fill="#C0F0FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="200" y="431" text-anchor="middle" font-weight="600" fill="#0C4A6E" font-size="10">DOWNLOAD</text>
+
+  <rect x="540" y="410" width="92" height="32" rx="5" fill="#C0F0FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="586" y="431" text-anchor="middle" font-weight="600" fill="#0C4A6E" font-size="10">DOWNLOAD</text>
+
+  <rect x="638" y="410" width="30" height="32" rx="5" fill="#C0F0FE" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="653" y="431" text-anchor="middle" fill="#0C4A6E">·</text>
+
+  <rect x="674" y="410" width="66" height="32" rx="5" fill="#C0F0FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="707" y="431" text-anchor="middle" font-weight="600" fill="#0C4A6E" font-size="10">DOWNLOAD</text>
+
+  <!-- Download + Create Zarr → Generate Datasets -->
+  <line x1="120" y1="442" x2="120" y2="476" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="640" y1="442" x2="640" y2="476" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- CZ → GenDS arrows (diagonal) -->
+  <line x1="120" y1="302" x2="120" y2="410" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- ── ROW 8: GENERATE DATASETS (×3 groups) ── -->
+  <rect x="20" y="478" width="200" height="32" rx="5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="120" y="494" text-anchor="middle" font-weight="600" fill="#881337">GENERATE</text>
+  <text x="120" y="506" text-anchor="middle" font-weight="600" fill="#881337">DATASETS</text>
+
+  <rect x="280" y="478" width="200" height="32" rx="5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="380" y="499" text-anchor="middle" fill="#881337">···</text>
+
+  <rect x="540" y="478" width="200" height="32" rx="5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="640" y="494" text-anchor="middle" font-weight="600" fill="#881337">GENERATE</text>
+  <text x="640" y="506" text-anchor="middle" font-weight="600" fill="#881337">DATASETS</text>
+
+  <!-- fan-in → ANEMOI CONFIG -->
+  <line x1="220" y1="510" x2="340" y2="542" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="510" x2="380" y2="542" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="540" y1="510" x2="420" y2="542" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 9: CREATE ANEMOI DS CONFIG ── -->
+  <rect x="280" y="544" width="200" height="34" rx="17" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="380" y="560" text-anchor="middle" font-weight="600" fill="#134E4A">CREATE ANEMOI</text>
+  <text x="380" y="574" text-anchor="middle" font-weight="600" fill="#134E4A">DS CONFIG</text>
+
+  <line x1="380" y1="578" x2="380" y2="596" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 10: INIT ANEMOI DS ── -->
+  <rect x="280" y="598" width="200" height="34" rx="17" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="380" y="620" text-anchor="middle" font-weight="600" fill="#134E4A">INIT ANEMOI DS</text>
+
+  <!-- fan-out to load parts -->
+  <line x1="300" y1="632" x2="120" y2="662" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="632" x2="380" y2="662" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="460" y1="632" x2="640" y2="662" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 11: LOAD PART ANEMOI DS (×3) ── -->
+  <rect x="20" y="664" width="200" height="32" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="120" y="680" text-anchor="middle" font-weight="600" fill="#134E4A">LOAD PART</text>
+  <text x="120" y="692" text-anchor="middle" font-weight="600" fill="#134E4A">ANEMOI DS</text>
+
+  <rect x="280" y="664" width="200" height="32" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="380" y="685" text-anchor="middle" fill="#134E4A">···</text>
+
+  <rect x="540" y="664" width="200" height="32" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="640" y="680" text-anchor="middle" font-weight="600" fill="#134E4A">LOAD PART</text>
+  <text x="640" y="692" text-anchor="middle" font-weight="600" fill="#134E4A">ANEMOI DS</text>
+
+  <!-- fan-in → FINALISE -->
+  <line x1="220" y1="696" x2="340" y2="726" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="696" x2="380" y2="726" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="540" y1="696" x2="420" y2="726" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 12: FINALISE ANEMOI DS ── -->
+  <rect x="280" y="728" width="200" height="34" rx="17" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="380" y="744" text-anchor="middle" font-weight="600" fill="#134E4A">FINALISE</text>
+  <text x="380" y="758" text-anchor="middle" font-weight="600" fill="#134E4A">ANEMOI DS</text>
+
+  <line x1="380" y1="762" x2="380" y2="780" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 13: INIT ADDITIONAL STATISTICS ── -->
+  <rect x="254" y="782" width="252" height="34" rx="17" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="380" y="798" text-anchor="middle" font-weight="600" fill="#134E4A">INIT ADDITIONAL</text>
+  <text x="380" y="812" text-anchor="middle" font-weight="600" fill="#134E4A">STATISTICS</text>
+
+  <!-- fan-out to load stats -->
+  <line x1="310" y1="816" x2="160" y2="846" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="816" x2="380" y2="846" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="450" y1="816" x2="600" y2="846" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 14: LOAD ADDITIONAL STATISTICS (×3) ── -->
+  <rect x="60" y="848" width="200" height="32" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="160" y="864" text-anchor="middle" font-weight="600" fill="#134E4A">LOAD ADDITIONAL</text>
+  <text x="160" y="876" text-anchor="middle" font-weight="600" fill="#134E4A">STATISTICS</text>
+
+  <rect x="280" y="848" width="200" height="32" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="380" y="869" text-anchor="middle" fill="#134E4A">···</text>
+
+  <rect x="500" y="848" width="200" height="32" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="600" y="864" text-anchor="middle" font-weight="600" fill="#134E4A">LOAD ADDITIONAL</text>
+  <text x="600" y="876" text-anchor="middle" font-weight="600" fill="#134E4A">STATISTICS</text>
+
+  <!-- fan-in → FINALISE ADDITIONAL STATS -->
+  <line x1="260" y1="880" x2="345" y2="910" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="880" x2="380" y2="910" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="500" y1="880" x2="415" y2="910" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 15: FINALISE ADDITIONAL STATISTICS ── -->
+  <rect x="230" y="912" width="300" height="34" rx="17" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="380" y="928" text-anchor="middle" font-weight="600" fill="#134E4A">FINALISE ADDITIONAL</text>
+  <text x="380" y="942" text-anchor="middle" font-weight="600" fill="#134E4A">STATISTICS</text>
+
+  <line x1="380" y1="946" x2="380" y2="964" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ROW 16: CLEANUP ANEMOI DS ── -->
+  <rect x="280" y="966" width="200" height="34" rx="17" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="380" y="982" text-anchor="middle" font-weight="600" fill="#134E4A">CLEANUP</text>
+  <text x="380" y="996" text-anchor="middle" font-weight="600" fill="#134E4A">ANEMOI DS</text>
+
+  <!-- Legend -->
+  <rect x="20" y="1030" width="720" height="40" rx="8" fill="rgba(0,0,0,0.03)" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+  <rect x="36" y="1043" width="14" height="14" rx="2" fill="#DCEAEE" stroke="#2563EB" stroke-width="1"/>
+  <text x="56" y="1054" fill="#6e6e73">Setup</text>
+  <rect x="110" y="1043" width="14" height="14" rx="2" fill="#ECFCE7" stroke="#16A34A" stroke-width="1"/>
+  <text x="130" y="1054" fill="#6e6e73">Build / Zarr</text>
+  <rect x="220" y="1043" width="14" height="14" rx="2" fill="#C0F0FE" stroke="#0284C7" stroke-width="1"/>
+  <text x="240" y="1054" fill="#6e6e73">Download</text>
+  <rect x="320" y="1043" width="14" height="14" rx="2" fill="#FFE4E6" stroke="#E11D48" stroke-width="1"/>
+  <text x="340" y="1054" fill="#6e6e73">Generate datasets</text>
+  <rect x="460" y="1043" width="14" height="14" rx="2" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+  <text x="480" y="1054" fill="#6e6e73">Anemoi pipeline</text>
+  <text x="600" y="1054" fill="#94a3b8" font-size="10">DE393 · BSC · Destination Earth</text>
 </svg>
