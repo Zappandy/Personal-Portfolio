@@ -1,20 +1,14 @@
 # Image assets
 
-Naming convention. Drop files here and the pre-wired `<img>` tags will pick them up.
+The project cards currently use the images in `assets/projects/`.
 
-## Experience (`assets/experience/`)
-| File | Card | Suggested content |
-|---|---|---|
-| `technosylva.png` | Technosylva | Conceptual fire-weather ML pipeline diagram (Azure + HPC). No product screenshots. |
-| `bsc.png` | BSC | Official MareNostrum5 photo (credit BSC) or a Profiler/Nsight timeline from a public model. |
-| `orange.png` | Orange | Generic graph-enhanced T5 / dialogue architecture diagram. No internal UI/data. |
-| `uom.png` | University of Malta | Pretraining loss curves or zero-shot POS results table. |
-
-## Projects (`assets/projects/`)
+## Existing project images
 | File | Project | Suggested content |
 |---|---|---|
 | `preply.png` | AI Teaching Assistant | Agent-routing flow diagram (hackathon work is public). |
 | `inventory-agent.png` | Small Inventory Agent | Inventory-agent pipeline diagram or demo screenshot. |
+
+These are the images currently referenced from the portfolio. Replace them with clearer screenshots or diagrams when you have material you can share.
 
 ## Rules
 - Disclosure test: "Could this image *only* have come from inside the company?" If yes, don't use it.

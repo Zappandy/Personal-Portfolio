@@ -1,11 +1,9 @@
-## WIP: Updating description and details!
-
 ## What I built
 
-Full backend for an AI-powered teaching assistant at the Preply × Agora hackathon. Responsible for agent orchestration, LLM routing logic, and API integration across multiple third-party services. The system routes student queries to the appropriate specialist agent depending on subject and context.
+I built the backend for a teaching assistant at the Preply × Agora hackathon. I worked on the agent orchestration, model routing, and integrations with third-party APIs so questions could reach the right specialist agent.
 
 ## What I learned
 
-How to efficiently use Open-AI APIs instead of open-source solutions for a customer-facing shystem. While I prefer open-source and more specialized models, it was really cool experience to learn how huge models from the big players in the field are being used!
+I got to try OpenAI's APIs in a customer-facing product. I usually prefer open-source and smaller, specialized models, so it was useful to see how a larger model fits into a product like this.
 
 <!-- Add your reflection here: the most interesting technical or product insight from this project -->

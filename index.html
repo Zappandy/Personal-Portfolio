@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Andres Gonzalez, Scientific ML Engineer and NLP Researcher. Transformers, distributed training, and scientific AI."/>
+  <meta name="description" content="Andres Gonzalez works on machine learning for climate science and language technology, including distributed training and NLP."/>
   <title>Andres Gonzalez | ML Engineer &amp; Researcher</title>
   <link rel="stylesheet" href="style.css"/>
 </head>
@@ -11,10 +11,10 @@
 
   <!-- Navigation -->
   <nav id="nav">
-    <a href="#" class="nav-brand">Andres Gonzalez</a>
+    <a href="#hero" class="nav-brand">Andres Gonzalez</a>
     <ul class="nav-links">
-      <li class="hide-mobile"><a href="#work" data-tab-target="experience">Experience</a></li>
-      <li class="hide-mobile"><a href="#work" data-tab-target="research">Research</a></li>
+      <li class="hide-mobile"><a href="#experience">Experience</a></li>
+      <li class="hide-mobile"><a href="#research">Research</a></li>
       <li class="hide-mobile"><a href="writing/index.html">Writing</a></li>
       <li>
         <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
@@ -33,16 +33,15 @@
 
         <!-- Left: text content -->
         <div class="hero-content">
-          <p class="hero-eyebrow">Scientific ML Engineer</p>
+          <p class="hero-eyebrow">Distributed training · Scientific ML · NLP</p>
           <h1 class="hero-name">Andres Gonzalez</h1>
-          <p class="hero-title">Distributed Training · NLP · HPC</p>
+          <p class="hero-title">Research depth. Production scale.</p>
           <p class="hero-tagline">
-            I make large-scale ML actually run: optimizing distributed training on supercomputers and building production pipelines from prototype to deployment with scientific rigor.
+            I work where research rigor meets production constraints — training weather models on supercomputers, optimizing inference on bare metal, and building the pipelines that make large-scale ML actually run.
           </p>
           <div class="interest-tags">
-            <span class="interest">Transformer Architectures</span>
             <span class="interest">Distributed Training</span>
-            <span class="interest">Scientific AI</span>
+            <span class="interest">Scientific ML</span>
             <span class="interest">NLP</span>
             <span class="interest">Low-Resource Languages</span>
           </div>
@@ -78,9 +77,9 @@
             <span class="code-dot"></span>
             <span class="code-dot"></span>
             <span class="code-filename" id="code-fname">train_climate.py</span>
-            <div class="code-switcher">
-              <button class="code-tab active" data-snippet="hpc">HPC</button>
-              <button class="code-tab" data-snippet="hf">LoRA</button>
+            <div class="code-switcher" role="group" aria-label="Code examples">
+              <button class="code-tab active" data-snippet="hpc" aria-pressed="true">HPC</button>
+              <button class="code-tab" data-snippet="hf" aria-pressed="false">LoRA</button>
             </div>
           </div>
 
@@ -124,16 +123,11 @@
   </section>
 
 
-  <!-- Main tabbed content: Research & Projects | Experience -->
+  <!-- Research, selected projects, and experience -->
   <section id="work">
     <div class="container">
-      <div class="tab-bar">
-        <button class="tab-btn active" data-tab="experience">Where I've Worked</button>
-        <button class="tab-btn" data-tab="research">Research &amp; Projects</button>
-      </div>
-
-      <!-- Research & Projects tab -->
-      <div class="tab-pane" id="tab-research">
+      <!-- Research & selected projects -->
+      <div id="research">
 
         <div class="sub-section">
           <p class="section-label">Publications &amp; Workshops</p>
@@ -147,7 +141,7 @@
                   Toward a Climate-Aware Large Language Model: A Comparative Study of Methodologies for Source-Grounded Large Language Models
                 </a>
                 <p class="pub-summary">
-                  Comparative analysis of retrieval-augmented and fine-tuning approaches for grounding LLMs in climate science literature. Developed under Destination Earth (DE340); presented at the European Geosciences Union General Assembly 2026.
+                  I compared retrieval-augmented and fine-tuning approaches for grounding language models in climate literature. This work was part of Destination Earth (DE340) and presented at EGU 2026.
                 </p>
               </div>
             </div>
@@ -159,7 +153,7 @@
                   NumDecoders at SemEval-2024 Task 7: FlanT5 and GPT Enhanced with Chain-of-Thought for Numerical Reasoning
                 </a>
                 <p class="pub-summary">
-                  Chain-of-thought prompting strategies over FlanT5 and GPT for numerical reasoning; competitive results on the SemEval-2024 Numeral-Aware Language Understanding task.
+                  We tested chain-of-thought prompting with FlanT5 and GPT on numerical reasoning for SemEval-2024 Task 7.
                 </p>
               </div>
             </div>
@@ -171,7 +165,7 @@
                   garNER at SemEval-2023: Simplified Knowledge Augmentation for Multilingual Complex NER
                 </a>
                 <p class="pub-summary">
-                  Lightweight knowledge augmentation for multilingual complex named entity recognition, evaluated across diverse language settings in SemEval-2023 MultiCoNER.
+                  We added knowledge to multilingual named entity recognition systems and evaluated them on the SemEval-2023 MultiCoNER tasks.
                 </p>
               </div>
             </div>
@@ -191,7 +185,7 @@
                   Destination Earth — Climate emulator data pipeline
                 </a>
                 <p class="pub-summary">
-                  Led the data-pipeline architecture and built the training datasets for an Anemoi-based graph-transformer climate emulator, under the EU's Destination Earth initiative.
+                  I designed the data pipeline and prepared training datasets for an Anemoi graph-transformer climate emulator as part of the EU's Destination Earth program.
                 </p>
               </div>
             </div>
@@ -203,7 +197,39 @@
                   Destination Earth — Source-grounded climate LLM
                 </a>
                 <p class="pub-summary">
-                  Ran the source-grounded LLM experimentation behind the EGU 2026 publication, and built a graph-transformer model in PyTorch for Earth-system applications, trained using pipeline parallelism.
+                  I tested ways to ground language models in climate sources for the EGU 2026 paper. I also built a PyTorch graph transformer for Earth-system data and trained it with pipeline parallelism.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <p class="section-label">Open Source</p>
+          <h2 class="section-title">Contributions</h2>
+          <div class="pub-list">
+
+            <div class="pub-card">
+              <span class="pub-venue venue-oss">Zarr</span>
+              <div class="pub-content">
+                <a class="pub-title" href="https://github.com/zarr-developers/zarr-python" target="_blank" rel="noopener">
+                  zarr-developers/zarr-python
+                </a>
+                <p class="pub-summary">
+                  Contributed Blosc codec and compression handling improvements. The work came directly out of building the climate data pipeline at BSC, where I/O throughput was the actual bottleneck.
+                </p>
+              </div>
+            </div>
+
+            <div class="pub-card">
+              <span class="pub-venue venue-oss">ECMWF</span>
+              <div class="pub-content">
+                <a class="pub-title" href="https://github.com/ecmwf/anemoi-training" target="_blank" rel="noopener">
+                  ecmwf/anemoi-training
+                </a>
+                <p class="pub-summary">
+                  Contributed to Anemoi, ECMWF's open-source framework for training ML weather models and the stack behind Destination Earth. Contributions span both the BSC fellowship and current work at Technosylva.
                 </p>
               </div>
             </div>
@@ -214,7 +240,6 @@
         <div class="sub-section">
           <p class="section-label">Projects</p>
           <h2 class="section-title">Hackathons &amp; Side Projects</h2>
-          <p style="color:var(--muted); font-size:0.92rem; margin-top:0.5rem; margin-bottom:1.5rem;">WIP I'm updating my previous projects with more info!</p>
           <div class="project-grid">
 
             <div class="project-card">
@@ -226,7 +251,7 @@
                 <span class="project-badge">Hackathon</span>
               </div>
               <p class="project-desc">
-                Built the <strong>full backend</strong> for an AI-powered teaching assistant: agent orchestration, LLM routing, and API integration across multiple services. Developed for the Preply × Agora hackathon.
+                I built the backend for a teaching assistant at the Preply × Agora hackathon, connecting its agents, language models, and external APIs.
               </p>
               <div class="project-footer">
                 <span class="project-event">Preply Hackathon · Mar 2026</span>
@@ -245,7 +270,7 @@
                 <span class="project-badge">Hackathon</span>
               </div>
               <p class="project-desc">
-                <strong>Core agent architecture</strong> for low-resource language inventory management targeting Telugu. Designed the primary agent system; LLaMA integration co-developed with a teammate.
+                I worked on the agent system for an inventory tool in Telugu. A teammate and I also integrated LLaMA.
               </p>
               <div class="project-footer">
                 <span class="project-event">HuggingFace Hackathon · Jun 2026</span>
@@ -261,7 +286,7 @@
       </div>
 
       <!-- Experience tab -->
-      <div class="tab-pane active" id="tab-experience">
+      <div id="experience">
         <p class="section-label">Experience</p>
         <h2 class="section-title">Where I've worked</h2>
         <div class="exp-list">
@@ -276,7 +301,7 @@
                 <span class="exp-location">La Jolla, San Diego (Remote)</span>
               </div>
               <p class="exp-narrative">
-                Developing ML pipelines for fire weather forecasting on Azure and HPC infrastructure, applying scientific ML to predict wildfire behavior at operational scale.
+                I work on fire-weather forecasting pipelines that run on Azure and HPC systems.
               </p>
               <div class="exp-chips">
                 <span class="exp-chip">Azure</span>
@@ -299,7 +324,7 @@
                 <span class="exp-location">Barcelona, Spain</span>
               </div>
               <p class="exp-narrative">
-                Trained graph-based transformers and fine-tuned LLaMA-7B with FSDP on MareNostrum5, and built the climate data and benchmarking pipelines behind large-scale weather model evaluation.
+                I trained graph transformers and fine-tuned LLaMA-7B with FSDP on MareNostrum 5. I also built climate data and benchmarking pipelines for weather models.
               </p>
               <div class="exp-metric">
                 <span class="exp-metric-num">98%</span>
@@ -327,7 +352,7 @@
                 <span class="exp-location">Lannion, France</span>
               </div>
               <p class="exp-narrative">
-                Built an NLU/NLG pipeline for a production virtual assistant, and researched graph-enhanced T5 architectures (RGCN, GAT) with LoRA fine-tuning for dialogue.
+                I worked on a production virtual assistant and tested graph-enhanced T5 models with LoRA for dialogue.
               </p>
               <div class="exp-metric">
                 <span class="exp-metric-num">CO₂eq</span>
@@ -353,7 +378,7 @@
                 <span class="exp-location">Msida, Malta</span>
               </div>
               <p class="exp-narrative">
-                Pretrained multilingual BERT on under-resourced languages like Maltese and Faroese, with zero-shot transfer to POS tagging.
+                I pretrained multilingual BERT models for Maltese and Faroese, then tested zero-shot transfer on POS tagging.
               </p>
               <div class="exp-metric">
                 <span class="exp-metric-num">2</span>
@@ -375,7 +400,6 @@
     </div>
   </section>
 
-  <!-- Skills -->
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -386,6 +410,7 @@
           <a href="https://www.linkedin.com/in/andres-gonzalez-gongora-4b428613b/">LinkedIn</a>
           <a href="mailto:nanoandres24@hotmail.com">Email</a>
           <a href="writing/index.html">Writing</a>
+          <a href="resume.pdf" target="_blank" rel="noopener">CV</a>
         </div>
       </div>
     </div>
@@ -397,28 +422,6 @@
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 10);
     }, { passive: true });
-
-    // Section tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + target).classList.add('active');
-      });
-    });
-
-    // Nav deep-links into a specific tab
-    document.querySelectorAll('[data-tab-target]').forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        const tabName = link.dataset.tabTarget;
-        const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-        if (btn) btn.click();
-        document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
 
     // Code card snippet switcher
     const filenames = { hpc: 'train_climate.py', hf: 'finetune_nlg.py' };
@@ -433,6 +436,7 @@
 
         document.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        document.querySelectorAll('.code-tab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
         document.getElementById('code-fname').textContent = filenames[target];
 
         setTimeout(() => {

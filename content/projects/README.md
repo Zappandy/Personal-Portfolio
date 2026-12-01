@@ -1,6 +1,6 @@
 # Project notes
 
-Markdown sources for your project detail pages. `build.py` reads these, renders them, and injects them into the project pages.
+Markdown notes for project write-ups. `build.py` can inject these sections into a matching project page when one exists.
 
 ## Add or update project notes
 
@@ -31,7 +31,7 @@ Build:
 uv run build.py
 ```
 
-This regenerates the project detail pages with your updated notes. Commit the `.md` **and** the generated `.html`.
+This injects notes into existing project detail pages. The current portfolio cards do not link to detail pages yet.
 
 ## Add a new project
 
