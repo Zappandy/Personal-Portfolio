@@ -77,15 +77,28 @@
             <span class="code-dot"></span>
             <span class="code-dot"></span>
             <span class="code-dot"></span>
-            <span class="code-filename" id="code-fname">train_climate.py</span>
+            <span class="code-filename" id="code-fname">profile_dgx.sh</span>
             <div class="code-switcher" role="group" aria-label="Code examples">
-              <button class="code-tab active" data-snippet="hpc" aria-pressed="true">HPC</button>
+              <button class="code-tab active" data-snippet="dgx" aria-pressed="true">DGX</button>
+              <button class="code-tab" data-snippet="hpc" aria-pressed="false">HPC</button>
               <button class="code-tab" data-snippet="hf" aria-pressed="false">LoRA</button>
             </div>
           </div>
 
-          <!-- Snippet 1: HPC distributed training -->
-          <div class="code-body code-snippet" id="snippet-hpc"><span class="c-comment"># MareNostrum5 · SLURM-managed multi-node job</span>
+          <!-- Snippet 1: DGX Spark inference profiling -->
+          <div class="code-body code-snippet" id="snippet-dgx"><span class="c-comment"># DGX Spark · Nsight Systems</span>
+<span class="c-base">nsys</span> <span class="c-fn">profile</span> \
+  <span class="c-base">--trace</span>=<span class="c-str">cuda,nvtx,cudnn,cublas</span> \
+  <span class="c-base">--cuda-graph-trace</span>=<span class="c-str">node</span> \
+  <span class="c-base">--output</span>=<span class="c-str">conus_profile</span> \
+  <span class="c-fn">anemoi-inference</span> <span class="c-base">run</span> \
+    <span class="c-base">--config</span> <span class="c-str">conus_weather.yaml</span> \
+    <span class="c-base">--lead-time</span> <span class="c-num">240</span>
+
+<span class="c-metric"># CUDA kernel timeline → nsys-ui  ✓</span></div>
+
+          <!-- Snippet 2: HPC distributed training -->
+          <div class="code-body code-snippet" id="snippet-hpc" style="display:none; opacity:0"><span class="c-comment"># MareNostrum5 · SLURM-managed multi-node job</span>
 <span class="c-kw">from</span> <span class="c-base">accelerate</span> <span class="c-kw">import</span> <span class="c-fn">Accelerator</span>, <span class="c-fn">FullyShardedDataParallelPlugin</span>
 
 <span class="c-base">fsdp_plugin</span> = <span class="c-fn">FullyShardedDataParallelPlugin</span>(
@@ -148,7 +161,7 @@
               Training a probabilistic regional weather model for fire prediction across the continental US, scaling from a single GPU to 8 with DDP. Built on the anemoi stack, tracked with MLflow, and deployed on Azure CycleCloud.
             </p>
             <div class="project-footer">
-              <span class="project-event">May 2026 – Present</span>
+              <span class="project-event">September 2026 – Present</span>
               <div class="project-actions"></div>
             </div>
           </div>
@@ -167,7 +180,7 @@
               Optimizing the regional weather model for inference on a DGX Spark so it can run on-prem without spinning up cloud compute per prediction. Profiling memory, kernel launch overhead, and batch throughput.
             </p>
             <div class="project-footer">
-              <span class="project-event">May 2026 – Present</span>
+              <span class="project-event">September 2026 – Present</span>
               <div class="project-actions"></div>
             </div>
           </div>
@@ -413,7 +426,7 @@
     }, { passive: true });
 
     // Code card snippet switcher
-    const filenames = { hpc: 'train_climate.py', hf: 'finetune_nlg.py' };
+    const filenames = { dgx: 'profile_dgx.sh', hpc: 'train_climate.py', hf: 'finetune_nlg.py' };
     document.querySelectorAll('.code-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.classList.contains('active')) return;
