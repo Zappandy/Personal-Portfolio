@@ -1015,8 +1015,9 @@ span.pub-title { cursor: default; }
    ============================================================ */
 footer {
   padding: 2.5rem 0;
-  background: #3c5461;
-  border-top: none;
+  background: linear-gradient(160deg, #0d1f42 0%, #1a3660 100%);
+  border-top: 1px solid rgba(137, 180, 216, 0.15);
+  box-shadow: inset 0 1px 0 rgba(137, 180, 216, 0.12);
 }
 
 .footer-inner {
