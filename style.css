@@ -430,7 +430,7 @@ section {
   color: var(--accent-dark);
 }
 
-/* Keep the portfolio story visible in one editorial, scrollable page. */
+#research,
 #experience {
   margin-top: 5rem;
   padding-top: 4rem;
@@ -835,6 +835,72 @@ span.pub-title { cursor: default; }
   font-family: var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.badge-bsc {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.badge-tsyl {
+  background: rgba(5, 150, 105, 0.1);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.2);
+}
+
+.badge-research {
+  background: rgba(26, 122, 58, 0.1);
+  color: #1a7a3a;
+  border-color: rgba(26, 122, 58, 0.2);
+}
+
+/* Metric-first card hero */
+.project-metric-hero {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.project-metric-hero-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  font-family: var(--mono);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.project-metric-hero-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Video thumbnail with play overlay */
+.project-img-video {
+  position: relative;
+}
+
+.project-img-video .video-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: background 0.2s;
+}
+
+.project-card:hover .video-play {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.video-play svg {
+  width: 44px;
+  height: 44px;
+  color: white;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
 }
 
 .project-desc {

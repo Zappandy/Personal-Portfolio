@@ -13,8 +13,9 @@
   <nav id="nav">
     <a href="#hero" class="nav-brand">Andres Gonzalez</a>
     <ul class="nav-links">
-      <li class="hide-mobile"><a href="#experience">Experience</a></li>
+      <li class="hide-mobile"><a href="#projects">Work</a></li>
       <li class="hide-mobile"><a href="#research">Research</a></li>
+      <li class="hide-mobile"><a href="cv/index.html">CV</a></li>
       <li class="hide-mobile"><a href="writing/index.html">Writing</a></li>
       <li>
         <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
@@ -123,10 +124,145 @@
   </section>
 
 
-  <!-- Research, selected projects, and experience -->
+  <!-- Work, research, and open source -->
   <section id="work">
     <div class="container">
-      <!-- Research & selected projects -->
+
+      <!-- Unified projects: professional work + hackathons -->
+      <div id="projects">
+        <p class="section-label">Work</p>
+        <h2 class="section-title">Selected projects</h2>
+        <div class="project-grid">
+
+          <!-- Fire weather model — Technosylva -->
+          <div class="project-card">
+            <div class="project-metric-hero">
+              <div class="project-metric-hero-num">CONUS</div>
+              <div class="project-metric-hero-label">Continental US fire weather coverage</div>
+            </div>
+            <div class="project-header">
+              <span class="project-name">Fire Weather ML Model</span>
+              <span class="project-badge badge-tsyl">Technosylva</span>
+            </div>
+            <p class="project-desc">
+              Training a probabilistic weather model for fire prediction across the continental US, scaling from single-GPU to multi-GPU. Separately optimizing inference on a DGX Spark for on-prem deployment.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">May 2026 – Present</span>
+              <div class="project-actions"></div>
+            </div>
+          </div>
+
+          <!-- Climate data pipeline — BSC -->
+          <div class="project-card">
+            <div class="project-metric-hero">
+              <div class="project-metric-hero-num">3h → 10min</div>
+              <div class="project-metric-hero-label">Terabyte-scale I/O pipeline speedup</div>
+            </div>
+            <div class="project-header">
+              <span class="project-name">Climate Data Pipeline</span>
+              <span class="project-badge badge-bsc">BSC</span>
+            </div>
+            <p class="project-desc">
+              Built the data pipeline feeding an ML climate emulator for Destination Earth — ingesting and transforming terabytes of climate simulation data with Dask, Zarr, and OpenMPI on MareNostrum 5.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">Feb 2024 – May 2026</span>
+              <div class="project-actions">
+                <a href="https://www.bsc.es/research-and-development/projects/de393-development-and-implementation-climate-emulator-destination" class="project-link" target="_blank" rel="noopener">Project →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Graph transformer — BSC -->
+          <div class="project-card">
+            <div class="project-img">
+              <img src="assets/projects/storm_daniel.png" alt="Storm Daniel track: ERA5 vs graph transformer interpolator" />
+            </div>
+            <div class="project-header">
+              <span class="project-name">Graph Transformer for Weather Interpolation</span>
+              <span class="project-badge badge-bsc">BSC</span>
+            </div>
+            <p class="project-desc">
+              Designed and trained a graph-based transformer from scratch on ERA5 data, scaling to 32 GPUs across 8 nodes on MareNostrum 5. The image shows the model tracking Storm Daniel against ERA5 ground truth.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">Feb 2024 – May 2026</span>
+              <div class="project-actions">
+                <a href="https://www.bsc.es/research-and-development/projects/de393-development-and-implementation-climate-emulator-destination" class="project-link" target="_blank" rel="noopener">Project →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Climate-aware LLM — EGU -->
+          <div class="project-card">
+            <div class="project-metric-hero">
+              <div class="project-metric-hero-num">5 methods</div>
+              <div class="project-metric-hero-label">RAG · RAFT · full FT · LoRA · QLoRA benchmarked</div>
+            </div>
+            <div class="project-header">
+              <span class="project-name">Climate-Aware LLM</span>
+              <span class="project-badge badge-research">EGU 2026</span>
+            </div>
+            <p class="project-desc">
+              Compared retrieval-augmented and fine-tuning approaches for grounding language models in climate literature, evaluated with semantic, benchmark, and LLM-as-judge metrics.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">Destination Earth · 2025</span>
+              <div class="project-actions">
+                <a href="https://meetingorganizer.copernicus.org/EGU26/EGU26-12821.html" class="project-link" target="_blank" rel="noopener">Abstract →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Teaching Assistant — Preply hackathon -->
+          <div class="project-card">
+            <a href="https://www.youtube.com/watch?v=uufPMU4U_1E" target="_blank" rel="noopener" class="project-img project-img-video" aria-label="Watch demo on YouTube">
+              <img src="https://img.youtube.com/vi/uufPMU4U_1E/maxresdefault.jpg" alt="AI Teaching Assistant demo video" />
+              <div class="video-play">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </a>
+            <div class="project-header">
+              <span class="project-name">AI Teaching Assistant</span>
+              <span class="project-badge">Hackathon</span>
+            </div>
+            <p class="project-desc">
+              Built the backend at the Preply × Agora hackathon — agent orchestration, model routing, and multi-service API integration so student questions reach the right specialist agent.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">Preply Hackathon · Mar 2026</span>
+              <div class="project-actions">
+                <a href="https://www.canva.com/design/DAHElYwQALg/jC0cVrVgVzBq7rlpULb9Cg/view" class="project-link" target="_blank" rel="noopener">Slides →</a>
+                <a href="https://github.com/summerdevlin46/preply_agora_hackathon" class="project-link" target="_blank" rel="noopener">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Small Inventory Agent -->
+          <div class="project-card">
+            <div class="project-img">
+              <img src="assets/projects/inventory-agent.png" alt="Small Inventory Agent demo" />
+            </div>
+            <div class="project-header">
+              <span class="project-name">Small Inventory Agent</span>
+              <span class="project-badge">Hackathon</span>
+            </div>
+            <p class="project-desc">
+              Built the ReAct agent for a Telugu-language inventory system. Fine-tuned small models for OCR and speech, and added an NLU model to transcribe stock items.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">HuggingFace Hackathon · Jun 2026</span>
+              <div class="project-actions">
+                <a href="https://github.com/Zappandy/Small_Inventory_Agent" class="project-link" target="_blank" rel="noopener">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Research publications and programs -->
       <div id="research">
 
         <div class="sub-section">
@@ -237,164 +373,6 @@
           </div>
         </div>
 
-        <div class="sub-section">
-          <p class="section-label">Projects</p>
-          <h2 class="section-title">Hackathons &amp; Side Projects</h2>
-          <div class="project-grid">
-
-            <div class="project-card">
-              <div class="project-img">
-                <img src="assets/projects/preply.png" alt="AfterClass AI teaching assistant" />
-              </div>
-              <div class="project-header">
-                <span class="project-name">AI Teaching Assistant</span>
-                <span class="project-badge">Hackathon</span>
-              </div>
-              <p class="project-desc">
-                I built the backend for a teaching assistant at the Preply × Agora hackathon, connecting its agents, language models, and external APIs.
-              </p>
-              <div class="project-footer">
-                <span class="project-event">Preply Hackathon · Mar 2026</span>
-                <div class="project-actions">
-                  <a href="https://github.com/summerdevlin46/preply_agora_hackathon" class="project-link" target="_blank" rel="noopener">GitHub →</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <div class="project-img">
-                <img src="assets/projects/inventory-agent.png" alt="Small Inventory Agent demo" />
-              </div>
-              <div class="project-header">
-                <span class="project-name">Small Inventory Agent</span>
-                <span class="project-badge">Hackathon</span>
-              </div>
-              <p class="project-desc">
-                I worked on the agent system for an inventory tool in Telugu. A teammate and I also integrated LLaMA.
-              </p>
-              <div class="project-footer">
-                <span class="project-event">HuggingFace Hackathon · Jun 2026</span>
-                <div class="project-actions">
-                  <a href="https://github.com/Zappandy/Small_Inventory_Agent" class="project-link" target="_blank" rel="noopener">GitHub →</a>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Experience tab -->
-      <div id="experience">
-        <p class="section-label">Experience</p>
-        <h2 class="section-title">Where I've worked</h2>
-        <div class="exp-list">
-
-          <!-- Technosylva -->
-          <div class="exp-card">
-            <span class="exp-dates">May 2026 – Present</span>
-            <div class="exp-body">
-              <div class="exp-head">
-                <span class="exp-company">Technosylva</span>
-                <span class="exp-role">Scientific ML Engineer</span>
-                <span class="exp-location">La Jolla, San Diego (Remote)</span>
-              </div>
-              <p class="exp-narrative">
-                I work on fire-weather forecasting pipelines that run on Azure and HPC systems.
-              </p>
-              <div class="exp-chips">
-                <span class="exp-chip">Azure</span>
-                <span class="exp-chip">Python</span>
-                <span class="exp-chip">PyTorch</span>
-                <span class="exp-chip">HPC</span>
-                <span class="exp-chip">MLflow</span>
-                <span class="exp-chip">CI/CD</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- BSC -->
-          <div class="exp-card">
-            <span class="exp-dates">Feb 2024 – May 2026</span>
-            <div class="exp-body">
-              <div class="exp-head">
-                <span class="exp-company">Barcelona Supercomputing Center</span>
-                <span class="exp-role">Research ML Engineer II (Fellow)</span>
-                <span class="exp-location">Barcelona, Spain</span>
-              </div>
-              <p class="exp-narrative">
-                I trained graph transformers and fine-tuned LLaMA-7B with FSDP on MareNostrum 5. I also built climate data and benchmarking pipelines for weather models.
-              </p>
-              <div class="exp-metric">
-                <span class="exp-metric-num">98%</span>
-                <span class="exp-metric-label">evaluation pipeline speedup on MareNostrum5</span>
-              </div>
-              <div class="exp-chips">
-                <span class="exp-chip">PyTorch</span>
-                <span class="exp-chip">Dask</span>
-                <span class="exp-chip">Zarr</span>
-                <span class="exp-chip">Slurm</span>
-                <span class="exp-chip">Nsight</span>
-                <span class="exp-chip">Q-LoRA</span>
-                <span class="exp-chip">Weights & Biases</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Orange -->
-          <div class="exp-card">
-            <span class="exp-dates">Mar 2023 – Nov 2023</span>
-            <div class="exp-body">
-              <div class="exp-head">
-                <span class="exp-company">Orange Innovation Labs</span>
-                <span class="exp-role">R&amp;D ML &amp; NLP Engineer</span>
-                <span class="exp-location">Lannion, France</span>
-              </div>
-              <p class="exp-narrative">
-                I worked on a production virtual assistant and tested graph-enhanced T5 models with LoRA for dialogue.
-              </p>
-              <div class="exp-metric">
-                <span class="exp-metric-num">CO₂eq</span>
-                <span class="exp-metric-label">emissions tracked via CodeCarbon comparing LoRA vs full fine-tune</span>
-              </div>
-              <div class="exp-chips">
-                <span class="exp-chip">Transformer Encoder-Decoder</span>
-                <span class="exp-chip">LoRA</span>
-                <span class="exp-chip">PEFT</span>
-                <span class="exp-chip">CodeCarbon</span>
-                <span class="exp-chip">HuggingFace</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- UoM -->
-          <div class="exp-card">
-            <span class="exp-dates">Nov 2021 – Nov 2022</span>
-            <div class="exp-body">
-              <div class="exp-head">
-                <span class="exp-company">University of Malta</span>
-                <span class="exp-role">NLP Research Engineer</span>
-                <span class="exp-location">Msida, Malta</span>
-              </div>
-              <p class="exp-narrative">
-                I pretrained multilingual BERT models for Maltese and Faroese, then tested zero-shot transfer on POS tagging.
-              </p>
-              <div class="exp-metric">
-                <span class="exp-metric-num">2</span>
-                <span class="exp-metric-label">under-resourced languages pretrained</span>
-              </div>
-              <div class="exp-chips">
-                <span class="exp-chip">Transformer Encoder</span>
-                <span class="exp-chip">Masked LM</span>
-                <span class="exp-chip">Multilingual NLP</span>
-                <span class="exp-chip">HuggingFace</span>
-                <span class="exp-chip">Zero-shot</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
       </div>
 
     </div>

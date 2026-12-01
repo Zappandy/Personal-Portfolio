@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Andres Gonzalez — full career history, experience, and education."/>
+  <title>CV · Andres Gonzalez</title>
+  <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="../index.html" class="nav-brand">Andres Gonzalez</a>
+    <ul class="nav-links">
+      <li class="hide-mobile"><a href="../index.html#projects">Work</a></li>
+      <li class="hide-mobile"><a href="../index.html#research">Research</a></li>
+      <li class="hide-mobile"><a href="../writing/index.html">Writing</a></li>
+      <li>
+        <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section id="work" style="padding-top: 4rem;">
+    <div class="container">
+
+      <div id="experience" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p class="section-label">Career history</p>
+        <h2 class="section-title">Experience</h2>
+        <div class="exp-list">
+
+          <!-- Technosylva -->
+          <div class="exp-card">
+            <span class="exp-dates">May 2026 – Present</span>
+            <div class="exp-body">
+              <div class="exp-head">
+                <span class="exp-company">Technosylva</span>
+                <span class="exp-role">Scientific ML Engineer</span>
+                <span class="exp-location">La Jolla, San Diego (Remote)</span>
+              </div>
+              <p class="exp-narrative">
+                <!-- Write 2–3 sentences here: what was the actual problem, what did you do, what did you figure out. -->
+                I'm training an ML weather model for fire prediction across the continental US, scaling from a single GPU to 8. Outside of training I've been optimizing inference on a DGX Spark so we can run the model on-prem and not spin up cloud compute every time.
+              </p>
+              <div class="exp-chips">
+                <span class="exp-chip">PyTorch</span>
+                <span class="exp-chip">DDP</span>
+                <span class="exp-chip">DGX</span>
+                <span class="exp-chip">Azure CycleCloud</span>
+                <span class="exp-chip">HPC</span>
+                <span class="exp-chip">MLflow</span>
+                <span class="exp-chip">CI/CD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BSC -->
+          <div class="exp-card">
+            <span class="exp-dates">Feb 2024 – May 2026</span>
+            <div class="exp-body">
+              <div class="exp-head">
+                <span class="exp-company">Barcelona Supercomputing Center</span>
+                <span class="exp-role">Research ML Engineer II (Fellow)</span>
+                <span class="exp-location">Barcelona, Spain</span>
+              </div>
+              <p class="exp-narrative">
+                At MareNostrum 5 I learned that at scale the bottleneck is usually not the model — it's moving data fast enough to keep the GPUs busy. The climate data pipeline I built went from 3 hours to 10 minutes, which made a 9-day training run across 32 GPUs and 8 nodes actually viable. I also profiled a LLaMA-7B FSDP run across 4 nodes to find where inter-node communication was eating time.
+              </p>
+              <div class="exp-metric">
+                <span class="exp-metric-num">98%</span>
+                <span class="exp-metric-label">Weatherbench2 evaluation speedup on MareNostrum 5</span>
+              </div>
+              <div class="exp-metric">
+                <span class="exp-metric-num">18×</span>
+                <span class="exp-metric-label">climate data pipeline speedup (3 hr → 10 min)</span>
+              </div>
+              <div class="exp-chips">
+                <span class="exp-chip">PyTorch</span>
+                <span class="exp-chip">FSDP</span>
+                <span class="exp-chip">Dask</span>
+                <span class="exp-chip">Zarr</span>
+                <span class="exp-chip">OpenMPI</span>
+                <span class="exp-chip">Slurm</span>
+                <span class="exp-chip">Nsight</span>
+                <span class="exp-chip">Q-LoRA</span>
+                <span class="exp-chip">Weights &amp; Biases</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orange -->
+          <div class="exp-card">
+            <span class="exp-dates">Mar 2023 – Nov 2023</span>
+            <div class="exp-body">
+              <div class="exp-head">
+                <span class="exp-company">Orange Innovation Labs</span>
+                <span class="exp-role">R&amp;D ML &amp; NLP Engineer</span>
+                <span class="exp-location">Lannion, France</span>
+              </div>
+              <p class="exp-narrative">
+                At Orange I worked on the NLU/NLG backend for a production virtual assistant. I also ran an experiment comparing LoRA against full fine-tuning on T5 and tracked energy and carbon with CodeCarbon — it was the first time I measured efficiency in those terms rather than just compute time.
+              </p>
+              <div class="exp-metric">
+                <span class="exp-metric-num">CO₂eq</span>
+                <span class="exp-metric-label">emissions tracked via CodeCarbon comparing LoRA vs full fine-tune</span>
+              </div>
+              <div class="exp-chips">
+                <span class="exp-chip">Transformer Encoder-Decoder</span>
+                <span class="exp-chip">LoRA</span>
+                <span class="exp-chip">PEFT</span>
+                <span class="exp-chip">CodeCarbon</span>
+                <span class="exp-chip">HuggingFace</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- UoM -->
+          <div class="exp-card">
+            <span class="exp-dates">Nov 2021 – Nov 2022</span>
+            <div class="exp-body">
+              <div class="exp-head">
+                <span class="exp-company">University of Malta</span>
+                <span class="exp-role">NLP Research Engineer</span>
+                <span class="exp-location">Msida, Malta</span>
+              </div>
+              <p class="exp-narrative">
+                Maltese and Faroese have very little digital data to train on, which changes how you approach pretraining. Working on BERT for both gave me a different perspective on what multilingual models actually need, and those questions fed into the NER work I did later at SemEval.
+              </p>
+              <div class="exp-metric">
+                <span class="exp-metric-num">2</span>
+                <span class="exp-metric-label">under-resourced languages pretrained from scratch</span>
+              </div>
+              <div class="exp-chips">
+                <span class="exp-chip">Transformer Encoder</span>
+                <span class="exp-chip">Masked LM</span>
+                <span class="exp-chip">Multilingual NLP</span>
+                <span class="exp-chip">HuggingFace</span>
+                <span class="exp-chip">Zero-shot</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div style="margin-top: 5rem; padding-top: 4rem; border-top: 1px solid rgba(29, 29, 31, 0.12);">
+        <p class="section-label">Education</p>
+        <h2 class="section-title">Degrees</h2>
+        <div class="exp-list">
+
+          <div class="exp-card">
+            <span class="exp-dates">Sep 2021 – Sep 2023</span>
+            <div class="exp-body">
+              <div class="exp-head">
+                <span class="exp-company">University of Malta · University of Lorraine</span>
+                <span class="exp-role">M.Sc. AI and Language Technologies</span>
+                <span class="exp-location">Msida, Malta · Nancy, France</span>
+              </div>
+              <p class="exp-narrative">Erasmus Mundus Joint Master's Degree.</p>
+            </div>
+          </div>
+
+          <div class="exp-card">
+            <span class="exp-dates">Sep 2018 – Sep 2019</span>
+            <div class="exp-body">
+              <div class="exp-head">
+                <span class="exp-company">Pompeu Fabra University</span>
+                <span class="exp-role">M.Sc. Cognitive Systems and Interactive Media</span>
+                <span class="exp-location">Barcelona, Spain</span>
+              </div>
+              <p class="exp-narrative"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2026 Andres Gonzalez</p>
+        <div class="footer-links">
+          <a href="https://github.com/Zappandy" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/andres-gonzalez-gongora-4b428613b/">LinkedIn</a>
+          <a href="mailto:nanoandres24@hotmail.com">Email</a>
+          <a href="../resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
