@@ -138,14 +138,33 @@
           <div class="project-card">
             <div class="project-metric-hero">
               <div class="project-metric-hero-num">CONUS</div>
-              <div class="project-metric-hero-label">Continental US fire weather coverage</div>
+              <div class="project-metric-hero-label">Continental US regional coverage</div>
             </div>
             <div class="project-header">
               <span class="project-name">Fire Weather ML Model</span>
               <span class="project-badge badge-tsyl">Technosylva</span>
             </div>
             <p class="project-desc">
-              Training a probabilistic weather model for fire prediction across the continental US, scaling from single-GPU to multi-GPU. Separately optimizing inference on a DGX Spark for on-prem deployment.
+              Training a probabilistic weather model for fire prediction across the continental US, scaling from a single GPU to 8 with DDP. Built on the anemoi stack, tracked with MLflow, and deployed on Azure CycleCloud.
+            </p>
+            <div class="project-footer">
+              <span class="project-event">May 2026 – Present</span>
+              <div class="project-actions"></div>
+            </div>
+          </div>
+
+          <!-- Inference optimization — Technosylva -->
+          <div class="project-card">
+            <div class="project-metric-hero">
+              <div class="project-metric-hero-num">DGX</div>
+              <div class="project-metric-hero-label">On-prem inference on bare metal</div>
+            </div>
+            <div class="project-header">
+              <span class="project-name">Inference Optimization</span>
+              <span class="project-badge badge-tsyl">Technosylva</span>
+            </div>
+            <p class="project-desc">
+              Optimizing the fire weather model for inference on a DGX Spark so it can run on-prem without spinning up cloud compute per prediction. Profiling memory, kernel launch overhead, and batch throughput.
             </p>
             <div class="project-footer">
               <span class="project-event">May 2026 – Present</span>
