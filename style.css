@@ -426,7 +426,6 @@ section {
     radial-gradient(ellipse at 50% 55%, rgba(8, 100, 140, 0.1) 0%, transparent 55%),
     linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
 
-  /* Card glass tuned for dark background */
   --glass-bg-light: rgba(255, 255, 255, 0.96);
   --glass-border-light: rgba(255, 255, 255, 0.9);
   --glass-blur-light: blur(8px) saturate(120%);

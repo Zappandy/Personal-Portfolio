@@ -10,9 +10,8 @@
       min-height: calc(100vh - var(--nav-h));
       padding: 5rem 0 6rem;
       background:
-        radial-gradient(ellipse at 15% 65%, rgba(14, 164, 192, 0.15) 0%, transparent 48%),
-        radial-gradient(ellipse at 90% 85%, rgba(10, 70, 170, 0.18) 0%, transparent 44%),
-        linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
+        radial-gradient(ellipse at 75% 15%, rgba(99, 179, 237, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #dfeeff 0%, #ead6ff 100%);
     }
 
     .post-container {
@@ -44,7 +43,7 @@
       font-size: clamp(1.6rem, 3.5vw, 2.2rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: rgba(255, 255, 255, 0.92);
+      color: var(--text);
       line-height: 1.15;
       margin-bottom: 2rem;
     }
@@ -52,26 +51,29 @@
     .post-body {
       font-size: 1rem;
       line-height: 1.8;
-      color: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
     }
 
     .post-body p { margin-bottom: 1.4rem; }
     .post-body p:last-child { margin-bottom: 0; }
 
     .post-body strong {
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--text);
       font-weight: 600;
     }
 
     .post-body code {
       font-family: var(--mono);
       font-size: 0.88em;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.1);
       border-radius: 4px;
       padding: 0.1em 0.4em;
-      color: rgba(255, 220, 130, 0.9);
+      color: #6d28d9;
     }
+
+    .post-back { color: rgba(0, 0, 0, 0.35); }
+    .post-back:hover { color: rgba(0, 0, 0, 0.7); }
   </style>
 </head>
 <body>
