@@ -421,20 +421,38 @@ section {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 80% 5%, rgba(144, 205, 244, 0.1) 0%, transparent 50%),
-    radial-gradient(ellipse at 5% 95%, rgba(196, 181, 253, 0.08) 0%, transparent 50%),
-    #f7f9ff;
+    radial-gradient(ellipse at 15% 65%, rgba(14, 164, 192, 0.15) 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 85%, rgba(10, 70, 170, 0.18) 0%, transparent 44%),
+    radial-gradient(ellipse at 50% 55%, rgba(8, 100, 140, 0.1) 0%, transparent 55%),
+    linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
+
+  /* Card glass tuned for dark background */
+  --glass-bg-light: rgba(255, 255, 255, 0.96);
+  --glass-border-light: rgba(255, 255, 255, 0.9);
+  --glass-blur-light: blur(8px) saturate(120%);
+  --glass-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-hover:
+    0 16px 48px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 #work .section-label {
-  color: var(--accent-dark);
+  color: var(--accent);
+}
+
+#work .section-title {
+  color: rgba(255, 255, 255, 0.92);
 }
 
 #research,
 #experience {
   margin-top: 5rem;
   padding-top: 4rem;
-  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 #research .sub-section:first-child { margin-top: 0; }
@@ -821,7 +839,7 @@ span.pub-title { cursor: default; }
 .project-name {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--accent-dark);
 }
 
 .project-badge {
@@ -912,6 +930,18 @@ span.pub-title { cursor: default; }
   color: white;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
 }
+
+.project-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0.65rem 1.5rem 0;
+  letter-spacing: 0.01em;
+}
+
+.meta-org { font-weight: 600; }
+.org-tsyl { color: #047857; }
+.org-bsc  { color: #4f46e5; }
+.org-hack { color: #b45309; }
 
 .project-desc {
   font-size: 0.875rem;
@@ -1015,9 +1045,8 @@ span.pub-title { cursor: default; }
    ============================================================ */
 footer {
   padding: 2.5rem 0;
-  background: linear-gradient(160deg, #0d1f42 0%, #1a3660 100%);
-  border-top: 1px solid rgba(137, 180, 216, 0.15);
-  box-shadow: inset 0 1px 0 rgba(137, 180, 216, 0.12);
+  background: #060d1a;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .footer-inner {
