@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FSDP on MareNostrum 5: from an hour to fifteen minutes — Andres Gonzalez</title>
+  <link rel="stylesheet" href="../../style.css"/>
+  <style>
+    .post-page {
+      min-height: calc(100vh - var(--nav-h));
+      padding: 5rem 0 6rem;
+      background:
+        radial-gradient(ellipse at 15% 65%, rgba(14, 164, 192, 0.15) 0%, transparent 48%),
+        radial-gradient(ellipse at 90% 85%, rgba(10, 70, 170, 0.18) 0%, transparent 44%),
+        linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
+    }
+
+    .post-container {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .post-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+    .post-back:hover { color: rgba(255, 255, 255, 0.75); }
+
+    .post-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .post-h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .post-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .post-body p { margin-bottom: 1.4rem; }
+    .post-body p:last-child { margin-bottom: 0; }
+
+    .post-body strong {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    .post-body code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      padding: 0.1em 0.4em;
+      color: rgba(255, 220, 130, 0.9);
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="../../index.html" class="nav-brand">Andres Gonzalez</a>
+    <ul class="nav-links">
+      <li class="hide-mobile"><a href="../../index.html#projects">Work</a></li>
+      <li class="hide-mobile"><a href="../../index.html#research">Research</a></li>
+      <li class="hide-mobile"><a href="../../cv/index.html">CV</a></li>
+      <li class="hide-mobile"><a href="../index.html" style="color:var(--accent); font-weight:600;">Writing</a></li>
+      <li>
+        <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="post-page">
+    <div class="post-container">
+
+      <a href="../index.html" class="post-back">← Writing</a>
+
+      <div class="post-eyebrow">
+        <span class="post-date" style="font-family:var(--mono); font-size:0.75rem; color:rgba(255,255,255,0.35);">Mar 2026</span>
+        <span class="post-tag post-tag-mine" style="display:inline-block; font-family:var(--mono); font-size:0.65rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; padding:0.15rem 0.5rem; border-radius:980px; background:rgba(41,151,255,0.1); color:var(--accent); border:1px solid rgba(41,151,255,0.2);">Mine</span>
+      </div>
+
+      <h1 class="post-h1">FSDP on MareNostrum 5: from an hour to fifteen minutes</h1>
+
+      <div class="post-body">
+        <p>
+          At BSC we were training the graph transformer on ERA5 data across multiple nodes on MareNostrum 5. A single training epoch was taking just under an hour. That's survivable, but only just — you spend more time waiting for jobs to land in the queue than you do iterating on the model.
+        </p>
+        <p>
+          The switch to <strong>Fully Sharded Data Parallel</strong> via HuggingFace Accelerate was not as smooth as the docs suggest. The main friction was getting <code>FullyShardedDataParallelPlugin</code> to play nicely with the custom graph layers — FSDP needs to know how to shard them and our graph convolutions weren't standard enough to get automatic wrapping right. I spent a couple of days writing explicit wrapping policies before it stopped silently falling back to DDP.
+        </p>
+        <p>
+          Once it was actually sharding: <strong>1 hour down to 15 minutes</strong>. 75% reduction. The memory footprint per GPU dropped enough that we could bump the batch size, which helped convergence too. It was one of those changes where the work to get there was annoying but the result was clean enough that you stop resenting it.
+        </p>
+        <p>
+          The lesson: if you're using custom modules with FSDP, write an explicit <code>auto_wrap_policy</code> early. Don't assume it'll figure out your architecture. It won't.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-copy">© 2026 Andres Gonzalez</span>
+      <div class="footer-links">
+        <a href="https://github.com/Zappandy" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/andres-gonzalez-gongora-4b428613b/">LinkedIn</a>
+        <a href="mailto:nanoandres24@hotmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

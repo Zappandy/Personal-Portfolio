@@ -6,79 +6,62 @@
   <title>Writing — Andres Gonzalez</title>
   <link rel="stylesheet" href="../style.css"/>
   <style>
-    .writing-hub {
-      min-height: calc(100vh - 56px);
-      padding: 5rem 0 4rem;
+    .writing-section {
+      min-height: calc(100vh - var(--nav-h));
+      padding: 5rem 0 6rem;
+      background:
+        radial-gradient(ellipse at 15% 65%, rgba(14, 164, 192, 0.15) 0%, transparent 48%),
+        radial-gradient(ellipse at 90% 85%, rgba(10, 70, 170, 0.18) 0%, transparent 44%),
+        linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
+
+      --glass-bg-light: rgba(255, 255, 255, 0.96);
+      --glass-border-light: rgba(255, 255, 255, 0.9);
+      --glass-blur-light: blur(8px) saturate(120%);
+      --glass-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow-hover:
+        0 16px 48px rgba(0, 0, 0, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
-    .writing-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .writing-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      box-shadow: var(--glass-shadow);
-      padding: 2rem;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
-    }
-    .writing-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 18% 0%, rgba(255,255,255,0.5) 0%, transparent 52%);
-      pointer-events: none;
-      border-radius: inherit;
-    }
-    .writing-card:hover {
-      box-shadow: var(--glass-shadow-hover);
-      transform: translateY(-2px);
-    }
-    .writing-card > * { position: relative; z-index: 1; }
-    .writing-card-icon {
-      font-size: 1.6rem;
-      line-height: 1;
-    }
-    .writing-card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .writing-card-desc {
-      font-size: 0.88rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin: 0;
-    }
-    .writing-card-badge {
+
+    .writing-section .section-title { color: rgba(255, 255, 255, 0.92); }
+    .writing-section .section-label { color: var(--accent); }
+
+    .post-tag {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 0.2rem 0.6rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.5rem;
       border-radius: var(--radius-pill);
-      background: rgba(41,151,255,0.1);
-      border: 1px solid rgba(41,151,255,0.25);
-      color: var(--accent-dark);
       width: fit-content;
-      margin-top: auto;
     }
-    .writing-card-badge.soon {
-      background: rgba(0,0,0,0.04);
-      border-color: rgba(0,0,0,0.12);
-      color: var(--muted);
+
+    .post-tag-mine {
+      background: rgba(41, 151, 255, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(41, 151, 255, 0.2);
     }
-    @media (max-width: 600px) {
-      .writing-grid { grid-template-columns: 1fr; }
+
+    .post-tag-auto {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .post-card { color: inherit; }
+    .post-card:hover { text-decoration: none; }
+
+    .writing-empty {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.92rem;
+      font-style: italic;
+      margin-top: 2rem;
     }
   </style>
 </head>
@@ -86,10 +69,11 @@
 
   <nav id="nav">
     <a href="../index.html" class="nav-brand">Andres Gonzalez</a>
-    <ul class="nav-links">      <li class="hide-mobile"><a href="../index.html#experience">Experience</a></li>
-
+    <ul class="nav-links">
+      <li class="hide-mobile"><a href="../index.html#projects">Work</a></li>
       <li class="hide-mobile"><a href="../index.html#research">Research</a></li>
-      <li class="hide-mobile"><a href="index.html" style="color:var(--accent-dark); font-weight:600;">Writing</a></li>
+      <li class="hide-mobile"><a href="../cv/index.html">CV</a></li>
+      <li class="hide-mobile"><a href="index.html" style="color:var(--accent); font-weight:600;">Writing</a></li>
       <li>
         <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -100,26 +84,32 @@
     </ul>
   </nav>
 
-  <section class="writing-hub" style="background: radial-gradient(ellipse at 75% 15%, rgba(99,179,237,0.2) 0%, transparent 50%), linear-gradient(135deg, #dfeeff 0%, #ead6ff 100%);">
+  <section class="writing-section">
     <div class="container">
       <p class="section-label">Writing</p>
-      <h1 class="section-title">Writing</h1>
-      <p style="color:var(--muted); font-size:0.95rem; margin-top:0.5rem; max-width:520px;">
-        Notes from projects, things I'm learning, and the occasional thought about machine learning.
+      <h1 class="section-title">Notes &amp; thoughts</h1>
+      <p style="color: rgba(255,255,255,0.5); font-size: 0.95rem; margin-top: 0.5rem; max-width: 520px; line-height: 1.65;">
+        Notes from projects, things I'm learning, and the occasional thought on ML. Posts tagged <strong style="color:var(--accent); font-weight:600;">Mine</strong> are written by me; <strong style="color:rgba(255,255,255,0.35); font-weight:600;">Automated</strong> ones are generated summaries.
       </p>
 
-      <div class="writing-grid">
+      <div class="post-list">
 
-        <a href="../learning/index.html" class="writing-card">
-          <span class="writing-card-icon">&#x1F4D0;</span>
-          <span class="writing-card-title">Learning Log</span>
-          <!-- COUNT:learning --><span class="writing-card-badge soon">Coming soon</span><!-- /COUNT:learning -->
+        <a href="posts/dgx-profiling.html" class="post-card">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="post-date">Nov 2026</span>
+            <span class="post-tag post-tag-mine">Mine</span>
+          </div>
+          <span class="post-title">Profiling inference on the DGX Spark</span>
+          <p class="post-preview">On finding the actual bottleneck — it wasn't the model.</p>
         </a>
 
-        <a href="../musings/index.html" class="writing-card">
-          <span class="writing-card-icon">&#x1F4AC;</span>
-          <span class="writing-card-title">Musings</span>
-          <!-- COUNT:musings --><span class="writing-card-badge soon">Coming soon</span><!-- /COUNT:musings -->
+        <a href="posts/fsdp-marenostrum.html" class="post-card">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="post-date">Mar 2026</span>
+            <span class="post-tag post-tag-mine">Mine</span>
+          </div>
+          <span class="post-title">FSDP on MareNostrum 5: from an hour to fifteen minutes</span>
+          <p class="post-preview">What actually goes wrong when FSDP meets custom graph layers.</p>
         </a>
 
       </div>
@@ -128,7 +118,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span class="footer-copy">&#169; 2026 Andres Gonzalez</span>
+      <span class="footer-copy">© 2026 Andres Gonzalez</span>
       <div class="footer-links">
         <a href="https://github.com/Zappandy" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/andres-gonzalez-gongora-4b428613b/">LinkedIn</a>
@@ -141,7 +131,7 @@
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 10);
-    });
+    }, { passive: true });
   </script>
 
 </body>
