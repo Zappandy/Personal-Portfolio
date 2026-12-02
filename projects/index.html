@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Projects — Andres Gonzalez, ML Engineer."/>
+  <title>Projects · Andres Gonzalez</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse at 15% 65%, rgba(14, 164, 192, 0.15) 0%, transparent 48%),
+        radial-gradient(ellipse at 90% 85%, rgba(10, 70, 170, 0.18) 0%, transparent 44%),
+        linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
+      background-attachment: fixed;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ---- page header ---- */
+    .page-head {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 4rem 2rem 2rem;
+    }
+    .page-head h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+    .page-head p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 52ch;
+      line-height: 1.65;
+    }
+
+    /* ---- project sections ---- */
+    .proj {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      scroll-margin-top: calc(var(--nav-h) + 1rem);
+    }
+
+    /* media */
+    .proj-media {
+      margin-bottom: 2.5rem;
+    }
+    .proj-media .box {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.28);
+    }
+    .proj-media .box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .proj-media .box.contain img {
+      padding: 4%;
+    }
+    .proj-media .video-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #000;
+      max-width: 680px;
+    }
+    .proj-media .video-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .proj-media .video-wrap .play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.28);
+    }
+    .proj-media .video-wrap .play svg {
+      width: 44px; height: 44px; color: #fff;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    }
+
+    /* text */
+    .proj-body { display: flex; flex-direction: column; gap: 1rem; }
+    .proj-when {
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .proj-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.15;
+    }
+    .proj-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      max-width: 68ch;
+    }
+    .proj-desc + .proj-desc { margin-top: -0.25rem; }
+
+    /* facts row */
+    .proj-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin: 0.5rem 0;
+    }
+    .proj-facts div { display: flex; flex-direction: column; gap: 0.2rem; }
+    .proj-facts dt {
+      font-size: 0.65rem;
+      font-family: var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .proj-facts dd {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.72);
+      font-weight: 500;
+    }
+
+    /* links */
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 1rem;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .proj-link:hover {
+      color: rgba(255,255,255,0.9);
+      border-color: rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.06);
+    }
+    .proj-link.primary {
+      color: var(--accent);
+      border-color: rgba(41,151,255,0.35);
+    }
+    .proj-link.primary:hover {
+      background: rgba(41,151,255,0.1);
+      border-color: rgba(41,151,255,0.6);
+    }
+
+    /* back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      margin: 2rem 2rem 0;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: rgba(255,255,255,0.75); }
+
+    @media (max-width: 680px) {
+      .page-head { padding: 2.5rem 1.25rem 1.5rem; }
+      .proj { padding: 3rem 1.25rem; }
+      .proj-media { margin-bottom: 2rem; }
+      .proj-facts { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="../index.html" class="nav-brand">Andres Gonzalez</a>
+    <ul class="nav-links">
+      <li class="hide-mobile"><a href="../index.html#projects">Work</a></li>
+      <li class="hide-mobile"><a href="../index.html#research">Research</a></li>
+      <li class="hide-mobile"><a href="../cv/index.html">CV</a></li>
+      <li class="hide-mobile"><a href="../writing/index.html">Writing</a></li>
+      <li>
+        <a href="https://github.com/Zappandy" class="nav-icon" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <a href="../index.html#projects" class="back-link">← Back</a>
+
+    <div class="page-head">
+      <h1>Projects</h1>
+      <p>Distributed training, scientific ML, and NLP — work spanning supercomputers, local GPUs, and language models.</p>
+    </div>
+
+    <!-- ===== Probabilistic Regional Weather Model ===== -->
+    <section class="proj" id="probabilistic-weather-model" aria-label="Probabilistic Regional Weather Model">
+      <div class="proj-body">
+        <div class="proj-when">Technosylva · Sep 2026 – Present</div>
+        <h2 class="proj-title">Probabilistic Regional Weather Model</h2>
+        <p class="proj-desc">
+          At Technosylva we're training a probabilistic regional weather model to better plan around extreme weather across the continental US. I scaled the training pipeline from a single GPU to 8 with DDP using ECMWF's anemoi stack, with all experiments tracked in MLflow.
+        </p>
+        <dl class="proj-facts">
+          <div><dt>Scale</dt><dd>1 → 8 GPUs · DDP</dd></div>
+          <div><dt>Stack</dt><dd>anemoi, PyTorch</dd></div>
+          <div><dt>Tracking</dt><dd>MLflow</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== Inference Optimization ===== -->
+    <section class="proj" id="inference-optimization" aria-label="Inference Optimization">
+      <div class="proj-body">
+        <div class="proj-when">Technosylva · Sep 2026 – Present</div>
+        <h2 class="proj-title">Inference Optimization</h2>
+        <p class="proj-desc">
+          Running ML-driven operational weather forecasts on local GPUs means being careful about every millisecond. I'm optimizing the regional weather model for inference on a DGX Spark so it can run on-prem without spinning up cloud compute per prediction — profiling memory, kernel launch overhead, and batch throughput with Nsight Systems.
+        </p>
+        <dl class="proj-facts">
+          <div><dt>Hardware</dt><dd>DGX Spark</dd></div>
+          <div><dt>Tools</dt><dd>Nsight Systems, CUDA</dd></div>
+          <div><dt>Stack</dt><dd>anemoi-inference, PyTorch</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== Graph Transformer ===== -->
+    <section class="proj" id="graph-transformer" aria-label="Graph Transformer for Weather Interpolation">
+      <div class="proj-media">
+        <div class="box">
+          <img src="../assets/projects/era5_comparison.png" alt="Early ERA5 output: original vs graph transformer interpolator wind field comparison" loading="lazy" />
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-when">Barcelona Supercomputing Center · Sep 2025 – Jun 2026</div>
+        <h2 class="proj-title">Graph Transformer for Weather Interpolation</h2>
+        <p class="proj-desc">
+          Atmospheric reanalysis like ERA5 provides high-quality snapshots of the global atmosphere at discrete timesteps. Interpolating between those snapshots is non-trivial: the atmosphere is non-linear, and naive interpolation breaks down for phenomena like storms and fronts that move and evolve rapidly.
+        </p>
+        <p class="proj-desc">
+          I designed and trained a graph-based transformer from scratch to solve this. The model takes only two anchor states — a start and an end snapshot — and reconstructs the full trajectory between them, with no access to any intermediate ground truth during inference. It performs competitively against AIFS, ECMWF's production ML weather model, across both single-level and pressure-level variables.
+        </p>
+        <dl class="proj-facts">
+          <div><dt>Scale</dt><dd>32 GPUs · 8 nodes · 9 days</dd></div>
+          <div><dt>Data</dt><dd>ERA5 reanalysis</dd></div>
+          <div><dt>System</dt><dd>MareNostrum 5</dd></div>
+          <div><dt>Stack</dt><dd>PyTorch, FSDP, Slurm</dd></div>
+        </dl>
+        <div class="proj-links">
+          <a href="graph-transformer/" class="proj-link primary">Write-up →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Climate Data Pipeline ===== -->
+    <section class="proj" id="climate-data-pipeline" aria-label="Climate Data Pipeline">
+      <div class="proj-media">
+        <div class="box contain">
+          <img src="../assets/projects/data_pipeline_flow.svg" alt="Full DE393 data pipeline flowchart: from local setup through parallel phases into the anemoi-datasets pipeline" loading="lazy" />
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-when">Barcelona Supercomputing Center · Jan 2025 – Jun 2026</div>
+        <h2 class="proj-title">Climate Data Pipeline</h2>
+        <p class="proj-desc">
+          Training an ML weather model is not primarily a modeling problem — it is a data problem. ERA5 comes in formats optimized for archival, not for feeding thousands of training steps per hour. Getting the pipeline fast enough that it stopped being the bottleneck was the first real engineering challenge at BSC.
+        </p>
+        <p class="proj-desc">
+          The pipeline has three ingestion routes depending on where the source data lives: Classic (staged Zarr on HPC), Direct FDB (skips intermediate storage, reads from ECMWF's Fields DataBase in-place), and the bridge route for data arriving from EUMETSAT via an edge VM. The 18× speedup came from switching to chunked Zarr with chunk shapes tuned to Dask's task graph and the HPC's parallel filesystem stripe width.
+        </p>
+        <dl class="proj-facts">
+          <div><dt>Speedup</dt><dd>3h → 10 min (18×)</dd></div>
+          <div><dt>Stack</dt><dd>Dask, Zarr, OpenMPI, FDB</dd></div>
+          <div><dt>System</dt><dd>MareNostrum 5</dd></div>
+          <div><dt>Program</dt><dd>Destination Earth DE393</dd></div>
+        </dl>
+        <div class="proj-links">
+          <a href="data-pipeline/" class="proj-link primary">Write-up →</a>
+          <a href="https://www.bsc.es/research-and-development/projects/de393-development-and-implementation-climate-emulator-destination" class="proj-link" target="_blank" rel="noopener">Project →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Climate-Aware LLM ===== -->
+    <section class="proj" id="climate-llm" aria-label="Climate-Aware LLM">
+      <div class="proj-body">
+        <div class="proj-when">Barcelona Supercomputing Center · Destination Earth · 2025</div>
+        <h2 class="proj-title">Climate-Aware LLM</h2>
+        <p class="proj-desc">
+          I compared retrieval-augmented generation and fine-tuning for grounding language models in climate literature, evaluated with semantic similarity, standard benchmarks, and LLM-as-judge metrics. The goal was to understand which approach produces more reliable and grounded responses to climate questions — RAG keeps the model general while fine-tuning internalizes domain knowledge at the cost of flexibility.
+        </p>
+        <p class="proj-desc">
+          Part of the Destination Earth (DE340) program and presented at EGU 2026.
+        </p>
+        <dl class="proj-facts">
+          <div><dt>Methods</dt><dd>RAG, fine-tuning</dd></div>
+          <div><dt>Model</dt><dd>FlanT5</dd></div>
+          <div><dt>Eval</dt><dd>LLM-as-judge, benchmarks</dd></div>
+          <div><dt>Venue</dt><dd>EGU 2026</dd></div>
+        </dl>
+        <div class="proj-links">
+          <a href="https://meetingorganizer.copernicus.org/EGU26/EGU26-12821.html" class="proj-link primary" target="_blank" rel="noopener">Abstract →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI Teaching Assistant ===== -->
+    <section class="proj" id="ai-teaching-assistant" aria-label="AI Teaching Assistant">
+      <div class="proj-media">
+        <a href="https://www.youtube.com/watch?v=uufPMU4U_1E" target="_blank" rel="noopener" class="video-wrap" aria-label="Watch demo on YouTube">
+          <img src="https://img.youtube.com/vi/uufPMU4U_1E/maxresdefault.jpg" alt="AI Teaching Assistant demo" />
+          <div class="play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </a>
+      </div>
+      <div class="proj-body">
+        <div class="proj-when">Preply × Agora Hackathon · Mar 2026</div>
+        <h2 class="proj-title">AI Teaching Assistant</h2>
+        <p class="proj-desc">
+          At the Preply × Agora hackathon I built the backend for an AI teaching assistant — agent orchestration, model routing, and multi-service API integration so student questions reach the right specialist agent. The system creates tailored speaking assignments and routes between agents depending on the type of feedback needed: pronunciation, grammar, or fluency.
+        </p>
+        <dl class="proj-facts">
+          <div><dt>Event</dt><dd>Preply × Agora 2026</dd></div>
+          <div><dt>Role</dt><dd>Backend</dd></div>
+          <div><dt>Stack</dt><dd>Python, REST APIs</dd></div>
+        </dl>
+        <div class="proj-links">
+          <a href="https://www.canva.com/design/DAHElYwQALg/jC0cVrVgVzBq7rlpULb9Cg/view" class="proj-link primary" target="_blank" rel="noopener">Slides →</a>
+          <a href="https://github.com/summerdevlin46/preply_agora_hackathon" class="proj-link" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2026 Andres Gonzalez</p>
+        <div class="footer-links">
+          <a href="https://github.com/Zappandy" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/andres-gonzalez-gongora-4b428613b/">LinkedIn</a>
+          <a href="mailto:nanoandres24@hotmail.com">Email</a>
+          <a href="../writing/index.html">Writing</a>
+          <a href="../cv/index.html">CV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

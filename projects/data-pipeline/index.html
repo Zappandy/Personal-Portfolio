@@ -7,39 +7,46 @@
   <title>Climate Data Pipeline · Andres Gonzalez</title>
   <link rel="stylesheet" href="../../style.css"/>
   <style>
-    body { background: #f7f9ff; }
+    body {
+      background:
+        radial-gradient(ellipse at 15% 65%, rgba(14, 164, 192, 0.15) 0%, transparent 48%),
+        radial-gradient(ellipse at 90% 85%, rgba(10, 70, 170, 0.18) 0%, transparent 44%),
+        linear-gradient(160deg, #060d1a 0%, #0c1e42 60%, #060d1a 100%);
+      background-attachment: fixed;
+      color: rgba(255, 255, 255, 0.72);
+    }
     .project-page { max-width: var(--max-w); margin: 0 auto; padding: 4rem 2rem 6rem; }
     .project-page-header { margin-bottom: 3rem; }
     .project-page-eyebrow {
       font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 0.6rem;
+      letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.6rem;
     }
     .project-page-title {
       font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800;
-      letter-spacing: -0.03em; color: var(--text); margin-bottom: 1rem; line-height: 1.15;
+      letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.92); margin-bottom: 1rem; line-height: 1.15;
     }
     .project-page-meta {
       display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem;
     }
-    .project-page-body { font-size: 1rem; line-height: 1.8; color: var(--text); }
+    .project-page-body { font-size: 1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.72); }
     .project-page-body p { margin-bottom: 1.25rem; }
     .project-section { margin-top: 3rem; }
     .project-section-label {
       font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 0.5rem;
+      letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.5rem;
     }
     .project-section-title {
       font-size: 1.3rem; font-weight: 700; letter-spacing: -0.025em;
-      color: var(--text); margin-bottom: 1.25rem;
+      color: rgba(255, 255, 255, 0.88); margin-bottom: 1.25rem;
     }
     .figure {
       margin: 2rem 0;
-      background: var(--glass-bg-light);
-      backdrop-filter: var(--glass-blur-light);
-      -webkit-backdrop-filter: var(--glass-blur-light);
-      border: 1px solid var(--glass-border-light);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--radius);
-      box-shadow: var(--glass-shadow);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.95);
       overflow: hidden;
     }
     .figure img, .figure object { display: block; width: 100%; height: auto; }
@@ -48,14 +55,26 @@
       font-size: 0.82rem;
       color: var(--muted);
       line-height: 1.55;
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
     .back-link {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.85rem; color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; color: rgba(255, 255, 255, 0.4); text-decoration: none;
       margin-bottom: 2rem; transition: color 0.2s;
     }
-    .back-link:hover { color: var(--accent-dark); }
+    .back-link:hover { color: rgba(255, 255, 255, 0.75); }
+    .exp-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.65);
+    }
+    code {
+      font-family: var(--mono); font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px; padding: 0.1em 0.4em;
+      color: rgba(255, 220, 130, 0.9);
+    }
     @media (max-width: 640px) {
       .project-page { padding: 2.5rem 1.25rem 4rem; }
     }
