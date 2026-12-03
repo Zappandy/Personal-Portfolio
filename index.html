@@ -211,6 +211,9 @@
 
           <!-- Climate-aware LLM — EGU -->
           <div class="project-card">
+            <div class="project-img">
+              <img src="assets/projects/climate_llm_pipeline.png" alt="RAG pipeline diagram for the Climate-Aware LLM: user query flows through smart search and vector database to a fine-tuned LLM" style="object-fit: contain; background: #fff;" />
+            </div>
             <div class="project-header">
               <span class="project-name">Climate-Aware LLM</span>
             </div>
@@ -297,8 +300,8 @@
         </div>
 
         <div class="sub-section">
-          <p class="section-label">Initiatives</p>
-          <h2 class="section-title">Research Programs</h2>
+          <p class="section-label">Awarded Grants</p>
+          <h2 class="section-title">European Research Programs</h2>
           <div class="pub-list">
 
             <div class="pub-card">
@@ -308,7 +311,7 @@
                   Destination Earth — Climate emulator data pipeline
                 </a>
                 <p class="pub-summary">
-                  I designed the data pipeline and prepared training datasets for an Anemoi graph-transformer climate emulator as part of the EU's Destination Earth program.
+                  I contributed to the winning proposal, then designed the data pipeline and prepared training datasets for a climate emulator.
                 </p>
               </div>
             </div>
@@ -320,7 +323,7 @@
                   Destination Earth — Source-grounded climate LLM
                 </a>
                 <p class="pub-summary">
-                  I tested ways to ground language models in climate sources for the EGU 2026 paper. I also built a PyTorch graph transformer for Earth-system data and trained it with pipeline parallelism.
+                  I collaborated on grounding language models in climate sources using open source models. I also built a PyTorch graph transformer to compress storage for Destination Earth simulations.
                 </p>
               </div>
             </div>
@@ -329,8 +332,7 @@
         </div>
 
         <div class="sub-section">
-          <p class="section-label">Open Source &amp; Side Projects</p>
-          <h2 class="section-title">Other Projects</h2>
+          <h2 class="section-title">Open Source Contributions &amp; Other Projects</h2>
           <div class="pub-list">
 
             <div class="pub-card">
@@ -340,7 +342,7 @@
                   zarr-developers/zarr-python
                 </a>
                 <p class="pub-summary">
-                  Contributed Blosc codec and compression handling improvements. The work came directly out of building the climate data pipeline at BSC, where I/O throughput was the actual bottleneck.
+                  Contributed Blosc codec and compression handling improvements. The work came directly out of adding Zarr 3 to anemoi.
                 </p>
               </div>
             </div>
@@ -348,11 +350,23 @@
             <div class="pub-card">
               <span class="pub-venue venue-oss">ECMWF</span>
               <div class="pub-content">
-                <a class="pub-title" href="https://github.com/ecmwf/anemoi-training" target="_blank" rel="noopener">
-                  ecmwf/anemoi-training
+                <a class="pub-title" href="https://github.com/ecmwf/anemoi-datasets" target="_blank" rel="noopener">
+                  ecmwf/anemoi-datasets
                 </a>
                 <p class="pub-summary">
-                  Contributed to Anemoi, ECMWF's open-source framework for training ML weather models and the stack behind Destination Earth. Contributions span both the BSC fellowship and current work at Technosylva.
+                  Switched the default compressor to make dataset storage fully Zarr 3 compliant and more efficient.This was part of a broader push to adopt Zarr 3 across the anemoi stack.
+                </p>
+              </div>
+            </div>
+
+            <div class="pub-card">
+              <span class="pub-venue venue-oss">ECMWF</span>
+              <div class="pub-content">
+                <a class="pub-title" href="https://github.com/ecmwf/anemoi-core" target="_blank" rel="noopener">
+                  ecmwf/anemoi-core
+                </a>
+                <p class="pub-summary">
+                  Made the graph generation before training pipeline version-agnostic so it runs correctly regardless of whether the underlying datasets use Zarr 2 or Zarr 3.
                 </p>
               </div>
             </div>
